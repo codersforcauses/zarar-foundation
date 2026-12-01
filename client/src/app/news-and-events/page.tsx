@@ -1,6 +1,7 @@
 import EventCard from "@/components/main/EventCard";
 import GenericCard from "@/components/main/GenericCard";
 import NewsCard from "@/components/main/NewsCard";
+import ProjectCard from "@/components/main/ProjectCard";
 
 export default function NewsAndEventsPage() {
   return (
@@ -98,6 +99,26 @@ export default function NewsAndEventsPage() {
       </div>
       <div className="bg-forest space-y-3 p-6">
         <p className="text-accent"> Project Cards </p>
+        <ProjectCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          last_update={"25 November 2026"}
+          title="Project Card Title"
+          description="This description includes the summary of the project and should be displayed in full."
+          location="University of Western Australia, WA"
+          is_large={true}
+        />
+        <ProjectCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          last_update={"25 November 2026"}
+          title="Project Card Title"
+          description="This description includes the summary of the project and should be displayed in full."
+          location="University of Western Australia, WA"
+          is_large={false}
+        />
       </div>
     </>
   );
