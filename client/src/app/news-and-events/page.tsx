@@ -1,11 +1,73 @@
 import EventCard from "@/components/main/EventCard";
+import GenericCard from "@/components/main/GenericCard";
 import NewsCard from "@/components/main/NewsCard";
 
 export default function NewsAndEventsPage() {
   return (
-    <main className="space-y-3 p-6">
-      <NewsCard />
-      <EventCard />
-    </main>
+    <>
+      <div className="bg-gold space-y-3 p-6">
+        <p className="text-accent"> Generic Cards </p>
+        <GenericCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          top_subtitle="Category / Date"
+          title="Title"
+          mid_subtitle="Date / Location"
+          body="Content / Description"
+          btn_text="Read More"
+          is_large={true}
+        />
+        <GenericCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          top_subtitle="Category / Date"
+          title="Title"
+          mid_subtitle="Date / Location"
+          body="Content / Description"
+          btn_text="Read More"
+          is_large={false}
+        />
+      </div>
+      <div className="bg-forest space-y-3 p-6">
+        <p className="text-accent"> News Cards </p>
+        <NewsCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          category="Category"
+          date={"25 November 2026"}
+          title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
+          content="The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating."
+          is_large={true}
+        />
+        <NewsCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          category="Category"
+          date={"25 November 2026"}
+          title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
+          content="The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating."
+          is_large={false}
+        />
+      </div>
+      <div className="bg-gold space-y-3 p-6">
+        <p className="text-accent"> Event Cards </p>
+        <EventCard />
+      </div>
+      <div className="bg-forest space-y-3 p-6">
+        <p className="text-accent"> Project Cards </p>
+      </div>
+    </>
   );
 }
