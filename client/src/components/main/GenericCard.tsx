@@ -1,9 +1,14 @@
 import Image from "next/image";
 
-interface NewsCardProps {
+interface GenericCardProps {
   img_url: string;
   original_img_width: number;
   original_img_height: number;
+  top_subtitle: string;
+  title: string;
+  mid_subtitle: string;
+  body: string;
+  btn_text: "More Info" | "Read More";
   is_large: boolean;
 }
 
@@ -11,8 +16,13 @@ export default function GenericCard({
   img_url,
   original_img_width,
   original_img_height,
+  top_subtitle,
+  title,
+  mid_subtitle,
+  body,
+  btn_text,
   is_large,
-}: NewsCardProps) {
+}: GenericCardProps) {
   return (
     <div
       className={`bg-card flex justify-center p-2 ${is_large ? "w-75 md:w-full" : "w-75"}`}
@@ -30,16 +40,18 @@ export default function GenericCard({
             height={original_img_height}
           />
           <h6 className="text-card-foreground text-sm font-bold">
-            Category / Date
+            {top_subtitle /* Category / Date */}
           </h6>
-          <h1 className="text-ink line-clamp-2 text-xl text-wrap">Title</h1>
-          <h6 className="text-muted-foreground text-sm"> Date / Location </h6>
+          <h1 className="text-ink line-clamp-2 text-xl text-wrap">{title}</h1>
+          <h6 className="text-muted-foreground text-sm">
+            {mid_subtitle /* Date / Location */}
+          </h6>
           <p className="text-ink line-clamp-3 text-sm text-wrap">
-            Article / Description
+            {body /* Content / Description */}
           </p>
         </div>
         <button className="mt-2 w-full cursor-pointer border px-4 py-2">
-          More Info / Read More
+          {btn_text /* More Info / Read More */}
         </button>
       </div>
       {/* Large image */}
