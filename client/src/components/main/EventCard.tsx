@@ -17,7 +17,7 @@ export default function EventCard({
   original_img_width,
   original_img_height,
   date,
-  is_upcoming, // TODO: make functional
+  is_upcoming,
   title,
   location,
   description,
@@ -28,6 +28,7 @@ export default function EventCard({
       img_url={img_url}
       original_img_width={original_img_width}
       original_img_height={original_img_height}
+      top_subtitle_pretext={is_upcoming ? "Upcoming - " : ""}
       top_subtitle={date}
       title={title}
       mid_subtitle={location}

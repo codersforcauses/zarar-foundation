@@ -11,6 +11,7 @@ export default function NewsAndEventsPage() {
           img_url="/card-image-placeholder-cat.jpg"
           original_img_width={1920}
           original_img_height={1285}
+          top_subtitle_pretext=""
           top_subtitle="Category / Date"
           title="Title"
           mid_subtitle="Date / Location"
@@ -22,6 +23,7 @@ export default function NewsAndEventsPage() {
           img_url="/card-image-placeholder-cat.jpg"
           original_img_width={1920}
           original_img_height={1285}
+          top_subtitle_pretext=""
           top_subtitle="Category / Date"
           title="Title"
           mid_subtitle="Date / Location"

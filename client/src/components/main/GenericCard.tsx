@@ -4,6 +4,7 @@ interface GenericCardProps {
   img_url: string;
   original_img_width: number;
   original_img_height: number;
+  top_subtitle_pretext: "" | "Upcoming - " | "Updated - ";
   top_subtitle: string;
   title: string;
   mid_subtitle: string;
@@ -16,6 +17,7 @@ export default function GenericCard({
   img_url,
   original_img_width,
   original_img_height,
+  top_subtitle_pretext,
   top_subtitle,
   title,
   mid_subtitle,
@@ -40,7 +42,7 @@ export default function GenericCard({
             height={original_img_height}
           />
           <h6 className="text-card-foreground text-sm font-bold">
-            {top_subtitle /* Category / Date */}
+            {top_subtitle_pretext} {top_subtitle /* Category / Date */}
           </h6>
           <h1 className="text-ink line-clamp-2 text-xl text-wrap">{title}</h1>
           <h6 className="text-muted-foreground text-sm">

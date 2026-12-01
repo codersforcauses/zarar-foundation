@@ -26,6 +26,7 @@ export default function NewsCard({
       img_url={img_url}
       original_img_width={original_img_width}
       original_img_height={original_img_height}
+      top_subtitle_pretext=""
       top_subtitle={category}
       title={title}
       mid_subtitle={date}
