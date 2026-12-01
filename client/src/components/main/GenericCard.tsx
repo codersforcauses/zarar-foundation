@@ -4,12 +4,12 @@ interface GenericCardProps {
   img_url: string;
   original_img_width: number;
   original_img_height: number;
-  top_subtitle_pretext: "" | "Upcoming - " | "Updated - ";
+  top_subtitle_pretext: string;
   top_subtitle: string;
   title: string;
   mid_subtitle: string;
   body: string;
-  btn_text: "More Info" | "Read More";
+  btn_text: string;
   is_large: boolean;
   body_truncated: boolean;
 }
