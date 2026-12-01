@@ -31,7 +31,7 @@ export default function NewsCard({
       title={title}
       mid_subtitle={date}
       body={content}
-      body_truncated={true}
+      body_truncated
       btn_text={"Read More"}
       is_large={is_large}
     />

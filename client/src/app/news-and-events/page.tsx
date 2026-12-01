@@ -17,9 +17,9 @@ export default function NewsAndEventsPage() {
           title="Title"
           mid_subtitle="Date / Location"
           body="Content / Description"
-          body_truncated={true}
+          body_truncated
           btn_text="Read More"
-          is_large={true}
+          is_large
         />
         <GenericCard
           img_url="/card-image-placeholder-cat.jpg"
@@ -49,7 +49,7 @@ export default function NewsAndEventsPage() {
             The beginning of the news article's content, this should continue on for a three lines before truncating. 
             The beginning of the news article's content, this should continue on for a three lines before truncating. 
             The beginning of the news article's content, this should continue on for a three lines before truncating."
-          is_large={true}
+          is_large
         />
         <NewsCard
           img_url="/card-image-placeholder-cat.jpg"
@@ -73,7 +73,7 @@ export default function NewsAndEventsPage() {
           original_img_width={1920}
           original_img_height={1285}
           date={"25 November 2026"}
-          is_upcoming={true}
+          is_upcoming
           title="Event Card Title"
           description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
             The beginning of the news article's content, this should continue on for a three lines before truncating. 
@@ -81,14 +81,14 @@ export default function NewsAndEventsPage() {
             The beginning of the news article's content, this should continue on for a three lines before truncating. 
             The beginning of the news article's content, this should continue on for a three lines before truncating."
           location="EZONE Central Giumelli Learning Studios 3 & 4, UWA"
-          is_large={true}
+          is_large
         />
         <EventCard
           img_url="/card-image-placeholder-cat.jpg"
           original_img_width={1920}
           original_img_height={1285}
           date={"25 November 2026"}
-          is_upcoming={true}
+          is_upcoming
           title="Event Card Title"
           description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
             The beginning of the news article's content, this should continue on for a three lines before truncating. 
@@ -114,7 +114,7 @@ export default function NewsAndEventsPage() {
             This description includes the summary of the project and should be displayed in full.
             This description includes the summary of the project and should be displayed in full."
           location="University of Western Australia, WA"
-          is_large={true}
+          is_large
         />
         <ProjectCard
           img_url="/card-image-placeholder-cat.jpg"

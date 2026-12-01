@@ -33,7 +33,7 @@ export default function EventCard({
       title={title}
       mid_subtitle={location}
       body={description}
-      body_truncated={true}
+      body_truncated
       btn_text="More Info"
       is_large={is_large}
     />
