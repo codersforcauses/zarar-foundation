@@ -1,3 +1,5 @@
+import Carousel from "@/components/main/Carousel/Carousel";
+import { carouselPlaceholders } from "@/components/main/Carousel/carouselData";
 import EventCard from "@/components/main/EventCard";
 import GenericCard from "@/components/main/GenericCard";
 import NewsCard from "@/components/main/NewsCard";
@@ -131,6 +133,10 @@ export default function NewsAndEventsPage() {
           location="University of Western Australia, WA"
           is_large={false}
         />
+      </div>
+      <div className="bg-gold space-y-3 p-6">
+        <p className="text-accent"> Carousel </p>
+        <Carousel images={carouselPlaceholders} />
       </div>
     </>
   );
