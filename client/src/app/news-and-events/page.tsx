@@ -63,7 +63,36 @@ export default function NewsAndEventsPage() {
       </div>
       <div className="bg-gold space-y-3 p-6">
         <p className="text-accent"> Event Cards </p>
-        <EventCard />
+        <EventCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          date={"25 November 2026"}
+          is_upcoming={true}
+          title="Event Card Title"
+          description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating."
+          location="EZONE Central Giumelli Learning Studios 3 & 4, UWA"
+          is_large={true}
+        />
+        <EventCard
+          img_url="/card-image-placeholder-cat.jpg"
+          original_img_width={1920}
+          original_img_height={1285}
+          date={"25 November 2026"}
+          is_upcoming={true}
+          title="Event Card Title"
+          description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating. 
+            The beginning of the news article's content, this should continue on for a three lines before truncating."
+          location="EZONE Central Giumelli Learning Studios 3 & 4, UWA"
+          is_large={false}
+        />
       </div>
       <div className="bg-forest space-y-3 p-6">
         <p className="text-accent"> Project Cards </p>
