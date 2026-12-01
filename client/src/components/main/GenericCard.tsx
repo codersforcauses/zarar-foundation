@@ -11,6 +11,7 @@ interface GenericCardProps {
   body: string;
   btn_text: "More Info" | "Read More";
   is_large: boolean;
+  body_truncated: boolean;
 }
 
 export default function GenericCard({
@@ -22,6 +23,7 @@ export default function GenericCard({
   title,
   mid_subtitle,
   body,
+  body_truncated,
   btn_text,
   is_large,
 }: GenericCardProps) {
@@ -48,7 +50,9 @@ export default function GenericCard({
           <h6 className="text-muted-foreground text-sm">
             {mid_subtitle /* Date / Location */}
           </h6>
-          <p className="text-ink line-clamp-3 text-sm text-wrap">
+          <p
+            className={`text-ink text-sm text-wrap ${body_truncated && "line-clamp-3"}`}
+          >
             {body /* Content / Description */}
           </p>
         </div>

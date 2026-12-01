@@ -30,7 +30,8 @@ export default function ProjectCard({
       top_subtitle={last_update}
       title={title}
       mid_subtitle={location}
-      body={description} // TODO: disable truncate for description.
+      body={description}
+      body_truncated={false}
       btn_text="More Info"
       is_large={is_large}
     />

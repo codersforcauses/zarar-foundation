@@ -17,6 +17,7 @@ export default function NewsAndEventsPage() {
           title="Title"
           mid_subtitle="Date / Location"
           body="Content / Description"
+          body_truncated={true}
           btn_text="Read More"
           is_large={true}
         />
@@ -29,6 +30,7 @@ export default function NewsAndEventsPage() {
           title="Title"
           mid_subtitle="Date / Location"
           body="Content / Description"
+          body_truncated={false}
           btn_text="Read More"
           is_large={false}
         />
@@ -105,7 +107,12 @@ export default function NewsAndEventsPage() {
           original_img_height={1285}
           last_update={"25 November 2026"}
           title="Project Card Title"
-          description="This description includes the summary of the project and should be displayed in full."
+          description="This description includes the summary of the project and should be displayed in full. 
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full."
           location="University of Western Australia, WA"
           is_large={true}
         />
@@ -115,7 +122,12 @@ export default function NewsAndEventsPage() {
           original_img_height={1285}
           last_update={"25 November 2026"}
           title="Project Card Title"
-          description="This description includes the summary of the project and should be displayed in full."
+          description="This description includes the summary of the project and should be displayed in full. 
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full."
           location="University of Western Australia, WA"
           is_large={false}
         />
