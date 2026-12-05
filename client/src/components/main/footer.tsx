@@ -17,7 +17,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="bg-forest text-inverse grid grid-cols-1 gap-8 p-4 md:grid-cols-4">
+    <footer className="bg-forest text-inverse grid grid-cols-1 gap-8 p-4 font-serif md:grid-cols-4">
       <div className="text-white">
         <p className="text-3xl leading-none">ZARAR</p>
         <p className="text-base leading-tight">FOUNDATION</p>
