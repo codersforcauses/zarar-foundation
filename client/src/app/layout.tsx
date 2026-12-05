@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
+import Footer from "@/components/main/footer";
 import Providers from "@/components/main/providers";
 
 export const metadata: Metadata = {
@@ -19,10 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <main className={`${inter.variable} text-soil-800 font-sans`}>
-          <Providers>{children}</Providers>
-        </main>
+      <body className={`${inter.variable} font-sans`}>
+        <Providers>
+          <main>{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
