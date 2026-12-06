@@ -115,3 +115,9 @@ class NewsTag(models.Model):
 
     def __str__(self):
         return f"{self.news_id} / {self.tag_id}"
+
+class Application(models.Model):
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+    message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
