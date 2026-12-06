@@ -4,7 +4,7 @@ import { CircleArrowLeft, CircleArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-interface CarouselProps {
+export interface CarouselProps {
   // Modify to match backend data
   images: {
     width: number;

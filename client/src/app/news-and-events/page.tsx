@@ -1,3 +1,4 @@
+import Card from "@/components/main/Card/Card";
 import Carousel from "@/components/main/Carousel/Carousel";
 import { carouselPlaceholders } from "@/components/main/Carousel/carouselData";
 import EventCard from "@/components/main/EventCard";
@@ -137,6 +138,11 @@ export default function NewsAndEventsPage() {
       <div className="bg-gold space-y-3 p-6">
         <p className="text-accent"> Carousel </p>
         <Carousel images={carouselPlaceholders} />
+      </div>
+      <div className="bg-forest space-y-3 p-6">
+        <p className="text-accent"> Generic Card 2 </p>
+        <Card is_large />
+        <Card is_large={false} />
       </div>
     </>
   );
