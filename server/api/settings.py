@@ -154,11 +154,30 @@ STATIC_ROOT = "static_files"
 # These files are then copied to the STATIC_ROOT location.
 STATICFILES_DIRS = ("static",)
 
-# Uploaded files. News cover images are MediaAsset rows stored here.
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
-
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# Uploaded files. News cover images are MediaAsset rows stored here.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+# email
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = os.environ["EMAIL_HOST"]            # e.g. smtp.postmarkapp.com
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", 587))
+EMAIL_USE_TLS = True                              # port 587 (use EMAIL_USE_SSL for 465)
+EMAIL_HOST_USER = os.environ["EMAIL_HOST_USER"]
+EMAIL_HOST_PASSWORD = os.environ["EMAIL_HOST_PASSWORD"]
+DEFAULT_FROM_EMAIL = "Client Name <no-reply@clientdomain.com>"
+
+
+REST_FRAMEWORK = {
+    "DEFAULT_THROTTLE_RATES": {
+        "application": "5/hour",   # per IP address
+    },
+}
+
+
