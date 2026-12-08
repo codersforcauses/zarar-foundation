@@ -41,7 +41,15 @@ export default function CardImage({
         height={img.height}
       />
     );
+  } else if (is_large) {
+    return (
+      <p className={`ml-2 hidden h-69 w-1/2 text-center md:block ${className}`}>
+        No image provided.
+      </p>
+    );
   } else {
-    return <p> No image provided. </p>;
+    return (
+      <p className={`h-35 w-70 text-center ${className}`}>No image provided.</p>
+    );
   }
 }
