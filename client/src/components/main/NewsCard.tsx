@@ -13,6 +13,7 @@ interface NewsCardProps {
     url: string;
   };
   category: string;
+  tag: string;
   date: string;
   title: string;
   content: string;
@@ -22,6 +23,7 @@ interface NewsCardProps {
 export default function NewsCard({
   img_data,
   category,
+  tag,
   date,
   title,
   content,
@@ -38,7 +40,10 @@ export default function NewsCard({
             img={img_data}
             className={`${is_large && "md:hidden"}`}
           />
-          <CardHeader>{category}</CardHeader>
+          <div className="flex justify-between">
+            <CardHeader>{category}</CardHeader>
+            <p className="text-sm font-bold"> {tag} </p>
+          </div>
           <CardTitle> {title} </CardTitle>
           <CardSubtitle> {date} </CardSubtitle>
           <CardContent body_truncated> {content} </CardContent>

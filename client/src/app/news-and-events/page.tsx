@@ -16,6 +16,7 @@ export default function NewsAndEventsPage() {
             url: "/card-image-placeholder-cat.jpg",
           }}
           category="Category"
+          tag="Tag"
           date={"25 November 2026"}
           title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
           content="The beginning of the news article's content, this should continue on for a three lines before truncating. 
@@ -32,6 +33,7 @@ export default function NewsAndEventsPage() {
             url: "/card-image-placeholder-cat.jpg",
           }}
           category="Category"
+          tag="Tag"
           date={"25 November 2026"}
           title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
           content="The beginning of the news article's content, this should continue on for a three lines before truncating. 
