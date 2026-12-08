@@ -29,7 +29,7 @@ export default function CardImage({
   } else if (carousel_img) {
     return (
       <Carousel
-        className={`h-35 w-70 overflow-clip object-cover ${className}`}
+        className={`h-35 w-72 overflow-clip object-cover ${className}`}
         images={carousel_img}
       />
     );
@@ -48,7 +48,7 @@ export default function CardImage({
       <Image
         src={img.url}
         alt="Placeholder image"
-        className={`h-35 w-70 overflow-clip object-cover ${className}`}
+        className={`h-35 w-75 overflow-clip object-cover ${className}`}
         width={img.width}
         height={img.height}
       />
@@ -61,7 +61,7 @@ export default function CardImage({
     );
   } else {
     return (
-      <p className={`h-35 w-70 text-center ${className}`}>No image provided.</p>
+      <p className={`h-35 w-75 text-center ${className}`}>No image provided.</p>
     );
   }
 }

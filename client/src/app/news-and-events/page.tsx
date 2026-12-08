@@ -89,7 +89,7 @@ export default function NewsAndEventsPage() {
           title="Project Card Title"
           description="This description includes the summary of the project and should be displayed in full. 
             This description includes the summary of the project and should be displayed in full.
-            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full. Variation in line.
             This description includes the summary of the project and should be displayed in full.
             This description includes the summary of the project and should be displayed in full.
             This description includes the summary of the project and should be displayed in full."
@@ -101,10 +101,10 @@ export default function NewsAndEventsPage() {
           last_update={"25 November 2026"}
           title="Project Card Title"
           description="This description includes the summary of the project and should be displayed in full. 
-            This description includes the summary of the project and should be displayed in full.
-            This description includes the summary of the project and should be displayed in full.
-            This description includes the summary of the project and should be displayed in full.
-            This description includes the summary of the project and should be displayed in full.
+            This description includes the summary of the project and should be displayed in full. Variation in line.
+            This description includes the summary of the project and should be displayed in full. A larger variation in line.
+            This description includes the summary of the project and should be displayed in full. An even larger variation in line.
+            This description includes the summary of the project and should be displayed in full. An even even larger variation in line.
             This description includes the summary of the project and should be displayed in full."
           location="University of Western Australia, WA"
           is_large={false}
