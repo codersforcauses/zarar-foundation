@@ -1,9 +1,18 @@
+import CardBackground from "./Card/CardBackground";
+import CardButton from "./Card/CardButton";
+import CardContent from "./Card/CardContent";
+import CardHeader from "./Card/CardHeader";
+import CardImage from "./Card/CardImage";
+import CardSubtitle from "./Card/CardSubtitle";
+import CardTitle from "./Card/CardTitle";
 import GenericCard from "./GenericCard";
 
 interface NewsCardProps {
-  img_url: string;
-  original_img_width: number;
-  original_img_height: number;
+  img_data: {
+    width: number;
+    height: number;
+    url: string;
+  };
   category: string;
   date: string;
   title: string;
@@ -12,9 +21,7 @@ interface NewsCardProps {
 }
 
 export default function NewsCard({
-  img_url,
-  original_img_width,
-  original_img_height,
+  img_data,
   category,
   date,
   title,
@@ -22,18 +29,24 @@ export default function NewsCard({
   is_large,
 }: NewsCardProps) {
   return (
-    <GenericCard
-      img_url={img_url}
-      original_img_width={original_img_width}
-      original_img_height={original_img_height}
-      top_subtitle_pretext=""
-      top_subtitle={category}
-      title={title}
-      mid_subtitle={date}
-      body={content}
-      body_truncated
-      btn_text={"Read More"}
-      is_large={is_large}
-    />
+    <CardBackground is_large={is_large}>
+      <div
+        className={`flex flex-col justify-between ${is_large && "md:w-1/2"}`}
+      >
+        <div className="space-y-2">
+          <CardImage
+            is_large={false}
+            img={img_data}
+            className={`${is_large && "md:hidden"}`}
+          />
+          <CardHeader>{category}</CardHeader>
+          <CardTitle> {title} </CardTitle>
+          <CardSubtitle> {date} </CardSubtitle>
+          <CardContent body_truncated> {content} </CardContent>
+        </div>
+        <CardButton> Read More </CardButton>
+      </div>
+      {is_large && <CardImage is_large={true} img={img_data} />}
+    </CardBackground>
   );
 }

@@ -41,9 +41,11 @@ export default function NewsAndEventsPage() {
       <div className="bg-forest space-y-3 p-6">
         <p className="text-accent"> News Cards </p>
         <NewsCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
+          img_data={{
+            width: 1920,
+            height: 1285,
+            url: "/card-image-placeholder-cat.jpg",
+          }}
           category="Category"
           date={"25 November 2026"}
           title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
@@ -55,9 +57,11 @@ export default function NewsAndEventsPage() {
           is_large
         />
         <NewsCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
+          img_data={{
+            width: 1920,
+            height: 1285,
+            url: "/card-image-placeholder-cat.jpg",
+          }}
           category="Category"
           date={"25 November 2026"}
           title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
