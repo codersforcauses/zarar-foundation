@@ -5,7 +5,6 @@ import CardHeader from "./Card/CardHeader";
 import CardImage from "./Card/CardImage";
 import CardSubtitle from "./Card/CardSubtitle";
 import CardTitle from "./Card/CardTitle";
-import GenericCard from "./GenericCard";
 
 interface NewsCardProps {
   img_data: {

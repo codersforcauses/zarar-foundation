@@ -1,43 +1,12 @@
-import Card from "@/components/main/Card/Card";
 import Carousel from "@/components/main/Carousel/Carousel";
 import { carouselPlaceholders } from "@/components/main/Carousel/carouselData";
 import EventCard from "@/components/main/EventCard";
-import GenericCard from "@/components/main/GenericCard";
 import NewsCard from "@/components/main/NewsCard";
 import ProjectCard from "@/components/main/ProjectCard";
 
 export default function NewsAndEventsPage() {
   return (
     <>
-      <div className="bg-gold space-y-3 p-6">
-        <p className="text-accent"> Generic Cards </p>
-        <GenericCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
-          top_subtitle_pretext=""
-          top_subtitle="Category / Date"
-          title="Title"
-          mid_subtitle="Date / Location"
-          body="Content / Description"
-          body_truncated
-          btn_text="Read More"
-          is_large
-        />
-        <GenericCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
-          top_subtitle_pretext=""
-          top_subtitle="Category / Date"
-          title="Title"
-          mid_subtitle="Date / Location"
-          body="Content / Description"
-          body_truncated={false}
-          btn_text="Read More"
-          is_large={false}
-        />
-      </div>
       <div className="bg-forest space-y-3 p-6">
         <p className="text-accent"> News Cards </p>
         <NewsCard
@@ -150,11 +119,6 @@ export default function NewsAndEventsPage() {
       <div className="bg-gold space-y-3 p-6">
         <p className="text-accent"> Carousel </p>
         <Carousel images={carouselPlaceholders} />
-      </div>
-      <div className="bg-forest space-y-3 p-6">
-        <p className="text-accent"> Generic Card 2 </p>
-        <Card is_large />
-        <Card is_large={false} />
       </div>
     </>
   );
