@@ -19,8 +19,20 @@ export default function CardImage({
   img,
   className,
 }: CardImageProps) {
-  if (carousel_img) {
-    return <Carousel images={carousel_img} />;
+  if (is_large && carousel_img) {
+    return (
+      <Carousel
+        className={`ml-2 hidden h-69 w-1/2 overflow-clip object-cover md:block ${className}`}
+        images={carousel_img}
+      />
+    );
+  } else if (carousel_img) {
+    return (
+      <Carousel
+        className={`h-35 w-70 overflow-clip object-cover ${className}`}
+        images={carousel_img}
+      />
+    );
   } else if (is_large && img) {
     return (
       <Image

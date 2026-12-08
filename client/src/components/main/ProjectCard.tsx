@@ -5,13 +5,10 @@ import CardHeader from "./Card/CardHeader";
 import CardImage from "./Card/CardImage";
 import CardSubtitle from "./Card/CardSubtitle";
 import CardTitle from "./Card/CardTitle";
+import { CarouselProps } from "./Carousel/Carousel";
 
 interface ProjectCardProps {
-  img_data: {
-    width: number;
-    height: number;
-    url: string;
-  };
+  carousel_img: CarouselProps["images"];
   last_update: string;
   title: string;
   location: string;
@@ -20,7 +17,7 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({
-  img_data,
+  carousel_img,
   last_update,
   title,
   location,
@@ -35,7 +32,7 @@ export default function ProjectCard({
         <div className="space-y-2">
           <CardImage
             is_large={false}
-            img={img_data}
+            carousel_img={carousel_img}
             className={`${is_large && "md:hidden"}`}
           />
           <CardHeader pretext="Updated - ">{last_update}</CardHeader>
@@ -45,7 +42,13 @@ export default function ProjectCard({
         </div>
         <CardButton> More Info </CardButton>
       </div>
-      {is_large && <CardImage is_large={true} img={img_data} />}
+      {is_large && (
+        <CardImage
+          is_large={true}
+          carousel_img={carousel_img}
+          className="self-center"
+        />
+      )}
     </CardBackground>
   );
 }

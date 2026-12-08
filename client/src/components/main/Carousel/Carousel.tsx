@@ -11,9 +11,10 @@ export interface CarouselProps {
     height: number;
     download_url: string;
   }[];
+  className?: string;
 }
 
-export default function Carousel({ images }: CarouselProps) {
+export default function Carousel({ className, images }: CarouselProps) {
   const [imageIndex, setImageIndex] = useState(0);
 
   function showPrevious() {
@@ -25,7 +26,7 @@ export default function Carousel({ images }: CarouselProps) {
   }
 
   return (
-    <div className="relative w-1/2">
+    <div className={`relative w-1/2 ${className}`}>
       <button onClick={showPrevious} className="absolute inset-y-0 left-0 px-2">
         <CircleArrowLeft className="text-accent cursor-pointer" />
       </button>
