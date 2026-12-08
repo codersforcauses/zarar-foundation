@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleArrowLeft, CircleArrowRight } from "lucide-react";
+import { CircleArrowLeft, CircleArrowRight, CircleSmall } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -26,13 +26,13 @@ export default function Carousel({ className, images }: CarouselProps) {
   }
 
   return (
-    <div className={`relative w-1/2 ${className}`}>
+    <div className={`relative ${className}`}>
       <button onClick={showPrevious} className="absolute inset-y-0 left-0 px-2">
-        <CircleArrowLeft className="text-accent cursor-pointer" />
+        <CircleArrowLeft className="text-paper cursor-pointer" />
       </button>
       {images.map(({ width, height, download_url }, index) => (
         <Image
-          className={`h-69 overflow-clip object-cover ${index != imageIndex && "hidden"}`}
+          className={`overflow-clip object-cover ${index != imageIndex && "hidden"}`}
           key={download_url}
           src={download_url}
           alt="placeholder carousel"
@@ -41,8 +41,24 @@ export default function Carousel({ className, images }: CarouselProps) {
         />
       ))}
       <button onClick={showNext} className="absolute inset-y-0 right-0 px-2">
-        <CircleArrowRight className="text-accent cursor-pointer" />
+        <CircleArrowRight className="text-paper cursor-pointer" />
       </button>
+      <div className="absolute inset-x-0 bottom-0 m-2 flex justify-center">
+        {images.map((images, index) => {
+          return (
+            <button
+              key={index}
+              className="text-paper cursor-pointer"
+              onClick={() => setImageIndex(index)}
+            >
+              <CircleSmall
+                size={16}
+                className={`${imageIndex === index ? "fill-paper" : ""}`}
+              />
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
