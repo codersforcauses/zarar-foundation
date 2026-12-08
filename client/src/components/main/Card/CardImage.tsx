@@ -22,7 +22,7 @@ export default function CardImage({
   if (is_large && carousel_img) {
     return (
       <Carousel
-        className={`ml-2 hidden h-69 w-1/2 overflow-clip object-cover md:block ${className}`}
+        className={`ml-2 hidden max-h-69 w-1/2 overflow-clip object-cover md:block ${className}`}
         images={carousel_img}
       />
     );
