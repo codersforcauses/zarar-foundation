@@ -113,9 +113,11 @@ export default function NewsAndEventsPage() {
       <div className="bg-forest space-y-3 p-6">
         <p className="text-accent"> Project Cards </p>
         <ProjectCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
+          img_data={{
+            width: 1920,
+            height: 1285,
+            url: "/card-image-placeholder-cat.jpg",
+          }}
           last_update={"25 November 2026"}
           title="Project Card Title"
           description="This description includes the summary of the project and should be displayed in full. 
@@ -128,9 +130,11 @@ export default function NewsAndEventsPage() {
           is_large
         />
         <ProjectCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
+          img_data={{
+            width: 1920,
+            height: 1285,
+            url: "/card-image-placeholder-cat.jpg",
+          }}
           last_update={"25 November 2026"}
           title="Project Card Title"
           description="This description includes the summary of the project and should be displayed in full. 

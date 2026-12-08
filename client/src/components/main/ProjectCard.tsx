@@ -1,9 +1,17 @@
-import GenericCard from "./GenericCard";
+import CardBackground from "./Card/CardBackground";
+import CardButton from "./Card/CardButton";
+import CardContent from "./Card/CardContent";
+import CardHeader from "./Card/CardHeader";
+import CardImage from "./Card/CardImage";
+import CardSubtitle from "./Card/CardSubtitle";
+import CardTitle from "./Card/CardTitle";
 
 interface ProjectCardProps {
-  img_url: string;
-  original_img_width: number;
-  original_img_height: number;
+  img_data: {
+    width: number;
+    height: number;
+    url: string;
+  };
   last_update: string;
   title: string;
   location: string;
@@ -12,9 +20,7 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({
-  img_url,
-  original_img_width,
-  original_img_height,
+  img_data,
   last_update,
   title,
   location,
@@ -22,18 +28,24 @@ export default function ProjectCard({
   is_large,
 }: ProjectCardProps) {
   return (
-    <GenericCard
-      img_url={img_url}
-      original_img_width={original_img_width}
-      original_img_height={original_img_height}
-      top_subtitle_pretext="Updated - "
-      top_subtitle={last_update}
-      title={title}
-      mid_subtitle={location}
-      body={description}
-      body_truncated={false}
-      btn_text="More Info"
-      is_large={is_large}
-    />
+    <CardBackground is_large={is_large}>
+      <div
+        className={`flex flex-col justify-between ${is_large && "md:w-1/2"}`}
+      >
+        <div className="space-y-2">
+          <CardImage
+            is_large={false}
+            img={img_data}
+            className={`${is_large && "md:hidden"}`}
+          />
+          <CardHeader pretext="Updated - ">{last_update}</CardHeader>
+          <CardTitle> {title} </CardTitle>
+          <CardSubtitle> {location} </CardSubtitle>
+          <CardContent body_truncated={false}> {description} </CardContent>
+        </div>
+        <CardButton> More Info </CardButton>
+      </div>
+      {is_large && <CardImage is_large={true} img={img_data} />}
+    </CardBackground>
   );
 }
