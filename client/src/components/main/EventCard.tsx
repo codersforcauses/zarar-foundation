@@ -1,9 +1,17 @@
-import GenericCard from "./GenericCard";
+import CardBackground from "./Card/CardBackground";
+import CardButton from "./Card/CardButton";
+import CardContent from "./Card/CardContent";
+import CardHeader from "./Card/CardHeader";
+import CardImage from "./Card/CardImage";
+import CardSubtitle from "./Card/CardSubtitle";
+import CardTitle from "./Card/CardTitle";
 
 interface EventCardProps {
-  img_url: string;
-  original_img_width: number;
-  original_img_height: number;
+  img_data: {
+    width: number;
+    height: number;
+    url: string;
+  };
   date: string;
   is_upcoming: boolean;
   title: string;
@@ -12,10 +20,8 @@ interface EventCardProps {
   is_large: boolean;
 }
 
-export default function EventCard({
-  img_url,
-  original_img_width,
-  original_img_height,
+export default function Card({
+  img_data,
   date,
   is_upcoming,
   title,
@@ -24,18 +30,26 @@ export default function EventCard({
   is_large,
 }: EventCardProps) {
   return (
-    <GenericCard
-      img_url={img_url}
-      original_img_width={original_img_width}
-      original_img_height={original_img_height}
-      top_subtitle_pretext={is_upcoming ? "Upcoming - " : ""}
-      top_subtitle={date}
-      title={title}
-      mid_subtitle={location}
-      body={description}
-      body_truncated
-      btn_text="More Info"
-      is_large={is_large}
-    />
+    <CardBackground is_large={is_large}>
+      <div
+        className={`flex flex-col justify-between ${is_large && "md:w-1/2"}`}
+      >
+        <div className="space-y-2">
+          <CardImage
+            is_large={false}
+            img={img_data}
+            className={`${is_large && "md:hidden"}`}
+          />
+          <CardHeader pretext={is_upcoming ? "Upcoming - " : ""}>
+            {date}
+          </CardHeader>
+          <CardTitle> {title} </CardTitle>
+          <CardSubtitle> {location} </CardSubtitle>
+          <CardContent body_truncated> {description} </CardContent>
+        </div>
+        <CardButton> More Info </CardButton>
+      </div>
+      {is_large && <CardImage is_large={true} img={img_data} />}
+    </CardBackground>
   );
 }

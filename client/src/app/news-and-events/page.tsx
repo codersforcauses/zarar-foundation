@@ -72,9 +72,11 @@ export default function NewsAndEventsPage() {
       <div className="bg-gold space-y-3 p-6">
         <p className="text-accent"> Event Cards </p>
         <EventCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
+          img_data={{
+            width: 1920,
+            height: 1285,
+            url: "/card-image-placeholder-cat.jpg",
+          }}
           date={"25 November 2026"}
           is_upcoming
           title="Event Card Title"
@@ -87,11 +89,13 @@ export default function NewsAndEventsPage() {
           is_large
         />
         <EventCard
-          img_url="/card-image-placeholder-cat.jpg"
-          original_img_width={1920}
-          original_img_height={1285}
-          date={"25 November 2026"}
+          img_data={{
+            width: 1920,
+            height: 1285,
+            url: "/card-image-placeholder-cat.jpg",
+          }}
           is_upcoming
+          date="25 November 2026"
           title="Event Card Title"
           description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
             The beginning of the news article's content, this should continue on for a three lines before truncating. 
