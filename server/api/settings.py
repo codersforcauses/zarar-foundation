@@ -166,18 +166,25 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # email
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = os.environ["EMAIL_HOST"]            # e.g. smtp.postmarkapp.com
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", 587))
-EMAIL_USE_TLS = True                              # port 587 (use EMAIL_USE_SSL for 465)
-EMAIL_HOST_USER = os.environ["EMAIL_HOST_USER"]
-EMAIL_HOST_PASSWORD = os.environ["EMAIL_HOST_PASSWORD"]
+# port 587 (use EMAIL_USE_SSL for 465)
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = "Client Name <no-reply@clientdomain.com>"
 
+# Admin notification configuration
+ADMIN_NOTIFICATION_EMAILS = [
+    email.strip()
+    for email in os.environ.get("ADMIN_NOTIFICATION_EMAILS", "").split(",")
+    if email.strip()
+]
+
+ADMIN_SITE_URL = os.environ.get("ADMIN_SITE_URL", "")
 
 REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "application": "5/hour",   # per IP address
     },
 }
-
-
