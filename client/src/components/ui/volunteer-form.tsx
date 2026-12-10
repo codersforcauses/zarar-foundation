@@ -1,8 +1,15 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import * as z from "zod";
+
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -12,9 +19,36 @@ import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 
+const requiredMessage = "This field is required.";
+
+const schema = z.object({
+  first_name: z.string().min(1, requiredMessage),
+  last_name: z.string().min(1, requiredMessage),
+  email: z.email("Must be a valid email address"),
+  phone_number: z.number(),
+  occupation: z.string(),
+  skills: z.string(),
+  availability: z.enum(["5-10", "10-15", "15-20", "20-25", "25+"]),
+  volunteering: z.any(), // FIX
+  privacy_policy: z.boolean(),
+});
+
+type FormValues = z.infer<typeof schema>;
+
 export function VolunteerForm() {
+  const form = useForm<z.infer<typeof schema>>({
+    mode: "onChange",
+    resolver: zodResolver(schema),
+    defaultValues: {},
+  });
+
+  const onSubmit = (data: z.infer<typeof schema>) => {
+    // Submit the form data
+    console.log(data);
+  };
+
   return (
-    <div className="flex w-full flex-col items-center gap-3 p-6">
+    <div className="flex w-full max-w-5xl flex-col items-center gap-3 p-6">
       <h1 className="text-forest text-2xl font-bold">
         ZARAR FOUNDATION - VOLUNTEER FORM
       </h1>
@@ -22,74 +56,161 @@ export function VolunteerForm() {
         Volunteer today and your application will be reviewed by an
         administrator!
       </p>
-      <form className="flex w-full flex-col gap-6 rounded-xl border p-3 text-black">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex w-full flex-col gap-6 rounded-xl border p-3 text-black"
+      >
         <div className="flex w-full flex-row gap-3">
-          <Field className="w-full">
-            <FieldLabel htmlFor="first-name">First Name</FieldLabel>
-            <Input id="first-name" />
-          </Field>
-          <Field className="w-full">
-            <FieldLabel htmlFor="last-name">Last Name</FieldLabel>
-            <Input id="last-name" />
-          </Field>
+          <Controller
+            name="first_name"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field className="w-full" data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>First Name</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Controller
+            name="last_name"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field className="w-full" data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>Last Name</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
         </div>
-        <Field className="w-full">
-          <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" />
-        </Field>
-        <Field className="w-full">
-          <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
-          <Input id="phone" />
-        </Field>
-        <Field className="w-full">
-          <FieldLabel htmlFor="occupation">Occupation</FieldLabel>
-          <Input id="occupation" />
-        </Field>
-        <Field className="w-full">
-          <FieldLabel htmlFor="skills">Skills</FieldLabel>
-          <FieldDescription>
-            Please briefly describe your skills (in less than 250 words).
-          </FieldDescription>
-          <Textarea id="skills" />
-        </Field>
-        <FieldSet>
-          <FieldLegend variant="label">Availability</FieldLegend>
-          <FieldDescription>
-            How many hours per week are you available to volunteer?
-          </FieldDescription>
-          <RadioGroup className="gap-3">
-            <Field orientation="horizontal">
-              <RadioGroupItem id="5-10" value="5-10" />
-              <FieldLabel htmlFor="5-10" className="font-normal">
-                5-10 hours
-              </FieldLabel>
+        <Controller
+          name="email"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="w-full" data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-            <Field orientation="horizontal">
-              <RadioGroupItem id="10-15" value="10-15" />
-              <FieldLabel htmlFor="10-15" className="font-normal">
-                10-15 hours
-              </FieldLabel>
+          )}
+        />
+        <Controller
+          name="phone_number"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="w-full" data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Phone Number</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-            <Field orientation="horizontal">
-              <RadioGroupItem id="15-20" value="15-20" />
-              <FieldLabel htmlFor="15-20" className="font-normal">
-                15-20 hours
-              </FieldLabel>
+          )}
+        />
+        <Controller
+          name="occupation"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="w-full" data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Occupation</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-            <Field orientation="horizontal">
-              <RadioGroupItem id="20-25" value="20-25" />
-              <FieldLabel htmlFor="20-25" className="font-normal">
-                20-25 hours
-              </FieldLabel>
+          )}
+        />
+        <Controller
+          name="skills"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="w-full" data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Skills</FieldLabel>
+              <FieldDescription>
+                Please briefly describe your skills (in less than 250 words).
+              </FieldDescription>
+              <Textarea
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-            <Field orientation="horizontal">
-              <RadioGroupItem id="25+" value="25+" />
-              <FieldLabel htmlFor="25+" className="font-normal">
-                25+ hours
-              </FieldLabel>
-            </Field>
-          </RadioGroup>
-        </FieldSet>
+          )}
+        />
+        <Controller
+          name="availability"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <FieldSet>
+              <FieldLegend variant="label">Availability</FieldLegend>
+              <FieldDescription>
+                How many hours per week are you available to volunteer?
+              </FieldDescription>
+              <RadioGroup
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                className="gap-3"
+              >
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="5-10" value="5-10" />
+                  <FieldLabel htmlFor="5-10" className="font-normal">
+                    5-10 hours
+                  </FieldLabel>
+                </Field>
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="10-15" value="10-15" />
+                  <FieldLabel htmlFor="10-15" className="font-normal">
+                    10-15 hours
+                  </FieldLabel>
+                </Field>
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="15-20" value="15-20" />
+                  <FieldLabel htmlFor="15-20" className="font-normal">
+                    15-20 hours
+                  </FieldLabel>
+                </Field>
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="20-25" value="20-25" />
+                  <FieldLabel htmlFor="20-25" className="font-normal">
+                    20-25 hours
+                  </FieldLabel>
+                </Field>
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="25+" value="25+" />
+                  <FieldLabel htmlFor="25+" className="font-normal">
+                    25+ hours
+                  </FieldLabel>
+                </Field>
+              </RadioGroup>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </FieldSet>
+          )}
+        />
+
+        {/* TODO: ADD TO REACT HOOK FORM */}
         <FieldSet className="gap-3">
           <FieldLegend variant="label">Volunteering</FieldLegend>
           <FieldDescription>
@@ -108,14 +229,14 @@ export function VolunteerForm() {
             </FieldLabel>
           </Field>
           <Field orientation="horizontal">
-            <Checkbox id="office-support" />
-            <FieldLabel htmlFor="office-support" className="font-normal">
+            <Checkbox id="office_support" />
+            <FieldLabel htmlFor="office_support" className="font-normal">
               Office Support
             </FieldLabel>
           </Field>
           <Field orientation="horizontal">
-            <Checkbox id="raise-awareness" />
-            <FieldLabel htmlFor="raise-awareness" className="font-normal">
+            <Checkbox id="raise_awareness" />
+            <FieldLabel htmlFor="raise_awareness" className="font-normal">
               Raise Awareness
             </FieldLabel>
           </Field>
@@ -132,11 +253,14 @@ export function VolunteerForm() {
             </FieldLabel>
           </Field>
         </FieldSet>
+
+        {/* TODO: MAKE THIS PART OF THE HOOK FORM */}
         <Field orientation="horizontal" className="w-fit">
           <FieldLabel>I agree to the privacy policy</FieldLabel>
-          <Checkbox id="terms-and-conditions" />
+          <Checkbox id="terms_and_conditions" />
         </Field>
-        <Button>Submit</Button>
+
+        <Button type="submit">Submit</Button>
       </form>
     </div>
   );
