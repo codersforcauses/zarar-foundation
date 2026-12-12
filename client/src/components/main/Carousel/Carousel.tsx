@@ -4,13 +4,10 @@ import { CircleArrowLeft, CircleArrowRight, CircleSmall } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
+import { imageDataProps } from "@/components/mock_data/imageData";
+
 export interface CarouselProps {
-  // Modify to match backend data
-  images: {
-    width: number;
-    height: number;
-    download_url: string;
-  }[];
+  images: imageDataProps[];
   className?: string;
 }
 
@@ -30,11 +27,11 @@ export default function Carousel({ className, images }: CarouselProps) {
       <button onClick={showPrevious} className="absolute inset-y-0 left-0 px-2">
         <CircleArrowLeft className="text-paper cursor-pointer" />
       </button>
-      {images.map(({ width, height, download_url }, index) => (
+      {images.map(({ width, height, file_path }, index) => (
         <Image
           className={`overflow-clip object-cover ${index != imageIndex && "hidden"}`}
-          key={download_url}
-          src={download_url}
+          key={file_path}
+          src={file_path}
           alt="placeholder carousel"
           width={width}
           height={height}
