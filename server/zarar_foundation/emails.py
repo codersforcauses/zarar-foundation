@@ -23,7 +23,6 @@ def send_application_received(application):
         fail_silently=False,
     )
 
-
 # Notify the admin team of a new volunteer application
 
 
