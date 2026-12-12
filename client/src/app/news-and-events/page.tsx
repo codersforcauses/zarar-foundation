@@ -4,13 +4,16 @@ import NewsCard from "@/components/main/NewsCard";
 import ProjectCard from "@/components/main/ProjectCard";
 import { carouselPlaceholders } from "@/components/mock_data/carouselData";
 import { categoryPlaceholder } from "@/components/mock_data/categoryData";
+import { eventPlaceholder } from "@/components/mock_data/eventData";
 import { imagePlaceholder } from "@/components/mock_data/imageData";
 import { newsPlaceholder } from "@/components/mock_data/newsData";
 
 export default function NewsAndEventsPage() {
   // Temporary
   const img_key_news: number = newsPlaceholder[0].cover_image_id;
-  const category_key: number = newsPlaceholder[0].category_id;
+  const category_key_news: number = newsPlaceholder[0].category_id;
+
+  const img_key_event: number = eventPlaceholder[0].cover_image_id;
 
   return (
     <>
@@ -18,7 +21,7 @@ export default function NewsAndEventsPage() {
         <p className="text-accent"> News Cards </p>
         <NewsCard
           img_data={imagePlaceholder[img_key_news]}
-          category={categoryPlaceholder[category_key].name}
+          category={categoryPlaceholder[category_key_news].name}
           tag="Tag"
           date={newsPlaceholder[0].published_at}
           title={newsPlaceholder[0].title}
@@ -27,7 +30,7 @@ export default function NewsAndEventsPage() {
         />
         <NewsCard
           img_data={imagePlaceholder[img_key_news]}
-          category={categoryPlaceholder[category_key].name}
+          category={categoryPlaceholder[category_key_news].name}
           tag="Tag"
           date={newsPlaceholder[0].published_at}
           title={newsPlaceholder[0].title}
@@ -38,29 +41,21 @@ export default function NewsAndEventsPage() {
       <div className="bg-gold space-y-3 p-6">
         <p className="text-accent"> Event Cards </p>
         <EventCard
-          img_data={imagePlaceholder[0]}
-          date={"25 November 2026"}
+          img_data={imagePlaceholder[img_key_event]}
+          date={eventPlaceholder[0].published_at}
           is_upcoming
-          title="Event Card Title"
-          description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating."
-          location="EZONE Central Giumelli Learning Studios 3 & 4, UWA"
+          title={eventPlaceholder[0].title}
+          description={eventPlaceholder[0].description}
+          location={eventPlaceholder[0].location}
           is_large
         />
         <EventCard
-          img_data={imagePlaceholder[0]}
+          img_data={imagePlaceholder[img_key_event]}
           is_upcoming
-          date="25 November 2026"
-          title="Event Card Title"
-          description="The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating."
-          location="EZONE Central Giumelli Learning Studios 3 & 4, UWA"
+          date={eventPlaceholder[0].published_at}
+          title={eventPlaceholder[0].title}
+          description={eventPlaceholder[0].description}
+          location={eventPlaceholder[0].location}
           is_large={false}
         />
       </div>
