@@ -1,9 +1,4 @@
-from django.db import transaction
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from .serializers import ApplicationSerializer
 from .emails import send_application_received, send_admin_notification
-from rest_framework.throttling import AnonRateThrottle
 import logging
 from rest_framework import generics
 from .models import News
@@ -29,21 +24,6 @@ def safe_send(application):
             "Failed to send admin notification for application %s",
             application.pk,
         )
-
-
-class ApplicationThrottle(AnonRateThrottle):
-    scope = "application"
-
-
-class ApplicationView(APIView):
-    throttle_classes = [ApplicationThrottle]
-
-    def post(self, request):
-        serializer = ApplicationSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        application = serializer.save()
-        transaction.on_commit(lambda: safe_send(application))
-        return Response({"id": application.pk}, status=201)
 
 
 class NewsListAPIView(generics.ListAPIView):

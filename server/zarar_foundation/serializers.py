@@ -1,11 +1,5 @@
 from rest_framework import serializers
-from .models import Application, News
-
-
-class ApplicationSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Application
-        fields = ["name", "email", "message"]
+from .models import News
 
 
 class NewsSerializer(serializers.ModelSerializer):
