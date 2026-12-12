@@ -1,15 +1,12 @@
 import Image from "next/image";
 
+import { imageDataProps } from "../../mock_data/imageData";
 import Carousel, { CarouselProps } from "../Carousel/Carousel";
 
 interface CardImageProps {
   is_large: boolean;
   carousel_img?: CarouselProps["images"];
-  img?: {
-    width: number;
-    height: number;
-    url: string;
-  };
+  img?: imageDataProps;
   className?: string;
 }
 
@@ -37,8 +34,8 @@ export default function CardImage({
     return (
       <Image
         className={`ml-2 hidden h-69 w-1/2 overflow-clip object-cover md:block ${className}`}
-        alt="Placeholder image"
-        src={img.url}
+        alt={img.alt_text}
+        src={img.file_path}
         width={img.width}
         height={img.height}
       />
@@ -46,9 +43,9 @@ export default function CardImage({
   } else if (img) {
     return (
       <Image
-        src={img.url}
-        alt="Placeholder image"
         className={`h-35 w-75 overflow-clip object-cover ${className}`}
+        alt={img.alt_text}
+        src={img.file_path}
         width={img.width}
         height={img.height}
       />

@@ -1,3 +1,4 @@
+import { imageDataProps } from "../mock_data/imageData";
 import CardBackground from "./Card/CardBackground";
 import CardButton from "./Card/CardButton";
 import CardContent from "./Card/CardContent";
@@ -7,11 +8,7 @@ import CardSubtitle from "./Card/CardSubtitle";
 import CardTitle from "./Card/CardTitle";
 
 interface NewsCardProps {
-  img_data: {
-    width: number;
-    height: number;
-    url: string;
-  };
+  img_data: imageDataProps;
   category: string;
   tag: string;
   date: string;

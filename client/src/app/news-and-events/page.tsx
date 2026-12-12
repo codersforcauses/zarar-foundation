@@ -1,57 +1,44 @@
 import Carousel from "@/components/main/Carousel/Carousel";
-import { carouselPlaceholders } from "@/components/main/Carousel/carouselData";
 import EventCard from "@/components/main/EventCard";
 import NewsCard from "@/components/main/NewsCard";
 import ProjectCard from "@/components/main/ProjectCard";
+import { carouselPlaceholders } from "@/components/mock_data/carouselData";
+import { categoryPlaceholder } from "@/components/mock_data/categoryData";
+import { imagePlaceholder } from "@/components/mock_data/imageData";
+import { newsPlaceholder } from "@/components/mock_data/newsData";
 
 export default function NewsAndEventsPage() {
+  // Temporary
+  const img_key_news: number = newsPlaceholder[0].cover_image_id;
+  const category_key: number = newsPlaceholder[0].category_id;
+
   return (
     <>
       <div className="bg-forest space-y-3 p-6">
         <p className="text-accent"> News Cards </p>
         <NewsCard
-          img_data={{
-            width: 1920,
-            height: 1285,
-            url: "/card-image-placeholder-cat.jpg",
-          }}
-          category="Category"
+          img_data={imagePlaceholder[img_key_news]}
+          category={categoryPlaceholder[category_key].name}
           tag="Tag"
-          date={"25 November 2026"}
-          title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
-          content="The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating."
+          date={newsPlaceholder[0].published_at}
+          title={newsPlaceholder[0].title}
+          content={newsPlaceholder[0].content}
           is_large
         />
         <NewsCard
-          img_data={{
-            width: 1920,
-            height: 1285,
-            url: "/card-image-placeholder-cat.jpg",
-          }}
-          category="Category"
+          img_data={imagePlaceholder[img_key_news]}
+          category={categoryPlaceholder[category_key].name}
           tag="Tag"
-          date={"25 November 2026"}
-          title="News Card Title. Only Show Two Lines Max. News Card Title. Only Show Two Lines Max."
-          content="The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating. 
-            The beginning of the news article's content, this should continue on for a three lines before truncating."
+          date={newsPlaceholder[0].published_at}
+          title={newsPlaceholder[0].title}
+          content={newsPlaceholder[0].content}
           is_large={false}
         />
       </div>
       <div className="bg-gold space-y-3 p-6">
         <p className="text-accent"> Event Cards </p>
         <EventCard
-          img_data={{
-            width: 1920,
-            height: 1285,
-            url: "/card-image-placeholder-cat.jpg",
-          }}
+          img_data={imagePlaceholder[0]}
           date={"25 November 2026"}
           is_upcoming
           title="Event Card Title"
@@ -64,11 +51,7 @@ export default function NewsAndEventsPage() {
           is_large
         />
         <EventCard
-          img_data={{
-            width: 1920,
-            height: 1285,
-            url: "/card-image-placeholder-cat.jpg",
-          }}
+          img_data={imagePlaceholder[0]}
           is_upcoming
           date="25 November 2026"
           title="Event Card Title"
