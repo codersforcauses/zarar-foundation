@@ -43,7 +43,7 @@ class ApplicationView(APIView):
         serializer.is_valid(raise_exception=True)
         application = serializer.save()
         transaction.on_commit(lambda: safe_send(application))
-        return Response({"detail": "Application received"}, status=201)
+        return Response({"id": application.pk}, status=201)
 
 
 class NewsListAPIView(generics.ListAPIView):
