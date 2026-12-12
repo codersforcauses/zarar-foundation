@@ -3,6 +3,8 @@ from django.core.exceptions import ImproperlyConfigured
 from django.core.mail import send_mail
 from django.urls import reverse
 
+# Send a confirmation email to the applicant after their volunteer application
+
 
 def send_application_received(application):
     send_mail(
