@@ -62,8 +62,8 @@ const schema = z.object({
   first_name: z.string().min(1, requiredMessage),
   last_name: z.string().min(1, requiredMessage),
   email: z.email("Must be a valid email address"),
-  phone_number: z.optional(z.string()),
-  skills: z.optional(z.string()),
+  phone_number: z.string(),
+  skills: z.string(),
   availability: z.enum(
     availability_options.map((option) => option.id),
     requiredMessage,
