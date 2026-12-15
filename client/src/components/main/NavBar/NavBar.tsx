@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import DropDownLink from "./DropDownLink";
 import MobileDrawer from "./MobileDrawer";
 import NavLink from "./NavLink";
@@ -6,25 +8,44 @@ export default function NavBar() {
   return (
     <nav className="sticky top-0 left-0 z-10 flex max-h-24 w-full items-center justify-between bg-white px-6 py-4 font-serif">
       <MobileDrawer />
-      <div className="text-forest justify-items-center py-2">
+      <div className="text-forest mr-2 justify-items-center py-2">
         <p className="m-auto text-4xl leading-none">ZARAR</p>
         <p className="text-lg leading-tight">FOUNDATION</p>
       </div>
       <div className="hidden py-2 lg:block">
-        <div className="flex flex-row items-center justify-between space-x-7 text-lg">
-          <NavLink label="Projects" isDropDown={false} />
-          <NavLink label="News & Events" isDropDown={false} />
-          <NavLink label="Get Involved" isDropDown={false} />
-          <NavLink label="Contact" isDropDown={false} />
-          <NavLink label="About Us" isDropDown>
+        <div className="flex flex-row items-center justify-between space-x-7 text-lg text-black">
+          <NavLink
+            label="Projects"
+            isDropDown={false}
+            className="hover:underline"
+          />
+          <NavLink
+            label="News & Events"
+            isDropDown={false}
+            className="hover:underline"
+          />
+          <NavLink
+            label="Get Involved"
+            isDropDown={false}
+            className="hover:underline"
+          />
+          <NavLink
+            label="Contact"
+            isDropDown={false}
+            className="hover:underline"
+          />
+          <NavLink label="About Us" isDropDown className="hover:underline">
             <DropDownLink label="this is a link" />
             <DropDownLink label="this is another link" />
           </NavLink>
         </div>
       </div>
-      <a href="#" className="bg-gold rounded-xl px-4 py-2 text-black">
+      <Link
+        href="#"
+        className="bg-gold rounded-xl px-4 py-2 text-black hover:underline"
+      >
         Donate
-      </a>
+      </Link>
     </nav>
   );
 }

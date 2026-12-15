@@ -1,17 +1,26 @@
 "use client";
 
+import { Url } from "next/dist/shared/lib/router/router";
+import Link from "next/link";
+
 interface DropDownLinkProps {
   label: string;
+  href?: Url;
   onClick?: () => void;
 }
 
-export default function DropDownLink({ label, onClick }: DropDownLinkProps) {
+export default function DropDownLink({
+  label,
+  href,
+  onClick,
+}: DropDownLinkProps) {
   return (
-    <div
-      className="cursor-pointer p-4 transition hover:bg-green-300"
+    <Link
+      className="hover:bg-line cursor-pointer bg-white p-4 transition"
       onClick={onClick}
+      href={href ? href : ""}
     >
       {label}
-    </div>
+    </Link>
   );
 }

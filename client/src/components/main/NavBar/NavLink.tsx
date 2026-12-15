@@ -9,18 +9,20 @@ interface NavLinkProps extends React.PropsWithChildren {
   label: string;
   isDropDown: boolean;
   href?: Url;
+  className?: string;
 }
 
 export default function NavLink({
   label,
   isDropDown,
   href,
+  className,
   children,
 }: NavLinkProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex-col">
+    <div className={`flex-col ${className}`}>
       <Link
         className="cursor-pointer"
         onClick={
@@ -34,7 +36,7 @@ export default function NavLink({
       >
         <div className="flex">
           {label}
-          {isDropDown && <ChevronDown size={20} className="mt-0.5" />}
+          {isDropDown && <ChevronDown size={20} className="mt-1" />}
         </div>
       </Link>
       {isOpen && (
