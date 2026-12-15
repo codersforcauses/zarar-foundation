@@ -1,8 +1,9 @@
 import "@/styles/globals.css";
 
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Lora } from "next/font/google";
 
+import Footer from "@/components/main/footer";
 import Providers from "@/components/main/providers";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 
 export default function RootLayout({
   children,
@@ -19,10 +21,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <main className={`${inter.variable} text-soil-800 font-sans`}>
-          <Providers>{children}</Providers>
-        </main>
+      <body className={`${inter.variable} ${lora.variable} font-sans`}>
+        <Providers>
+          <main>{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
