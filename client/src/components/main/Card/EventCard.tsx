@@ -26,6 +26,7 @@ export default function Card({
   description,
   is_large,
 }: EventCardProps) {
+  const d: Date = new Date(date);
   return (
     <CardBackground is_large={is_large}>
       <div
@@ -38,7 +39,7 @@ export default function Card({
             className={`${is_large && "md:hidden"}`}
           />
           <CardHeader pretext={is_upcoming ? "Upcoming - " : ""}>
-            {new Date(date).toDateString().substring(3)}
+            {`${d.toDateString().substring(0, 3)}, ${d.toDateString().substring(3)}`}
           </CardHeader>
           <CardTitle> {title} </CardTitle>
           <CardSubtitle> {location} </CardSubtitle>
