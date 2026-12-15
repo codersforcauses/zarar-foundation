@@ -1,11 +1,11 @@
-import CardBackground from "./Card/CardBackground";
-import CardButton from "./Card/CardButton";
-import CardContent from "./Card/CardContent";
-import CardHeader from "./Card/CardHeader";
-import CardImage from "./Card/CardImage";
-import CardSubtitle from "./Card/CardSubtitle";
-import CardTitle from "./Card/CardTitle";
-import { CarouselProps } from "./Carousel/Carousel";
+import { CarouselProps } from "../Carousel/Carousel";
+import CardBackground from "./Generic Card/CardBackground";
+import CardButton from "./Generic Card/CardButton";
+import CardContent from "./Generic Card/CardContent";
+import CardHeader from "./Generic Card/CardHeader";
+import CardImage from "./Generic Card/CardImage";
+import CardSubtitle from "./Generic Card/CardSubtitle";
+import CardTitle from "./Generic Card/CardTitle";
 
 interface ProjectCardProps {
   carousel_img: CarouselProps["images"];

@@ -29,14 +29,12 @@ export const eventPlaceholder: { [index: number]: eventDataProps } = {
     description:
       "Event description goes here, should take up no more than three lines before truncating. Event description goes here, should take up no more than three lines before truncating. Event description goes here, should take up no more than three lines before truncating. Event description goes here, should take up no more than three lines before truncating. Event description goes here, should take up no more than three lines before truncating.",
     location: "EZONE Central Giumelli Learning Studios 3 & 4, UWA",
-    start_at: "date",
-    end_at: "date",
+    start_at: "2026-12-25T09:10:05+08:00",
+    end_at: "2026-12-25T09:10:05+08:00",
     registration_mode: "registration mode",
     external_registration_url: "humanitix.com",
     status: "exists",
-    published_at: new Date("2026-12-12T09:10:05+08:00")
-      .toDateString()
-      .substring(3),
+    published_at: "2026-12-12T09:10:05+08:00",
     created_at: new Date("2026-12-12T09:10:05+08:00")
       .toDateString()
       .substring(3),

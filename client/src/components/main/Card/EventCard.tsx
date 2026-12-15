@@ -1,11 +1,11 @@
-import { imageDataProps } from "../mock_data/imageData";
-import CardBackground from "./Card/CardBackground";
-import CardButton from "./Card/CardButton";
-import CardContent from "./Card/CardContent";
-import CardHeader from "./Card/CardHeader";
-import CardImage from "./Card/CardImage";
-import CardSubtitle from "./Card/CardSubtitle";
-import CardTitle from "./Card/CardTitle";
+import CardBackground from "./Generic Card/CardBackground";
+import CardButton from "./Generic Card/CardButton";
+import CardContent from "./Generic Card/CardContent";
+import CardHeader from "./Generic Card/CardHeader";
+import CardImage from "./Generic Card/CardImage";
+import CardSubtitle from "./Generic Card/CardSubtitle";
+import CardTitle from "./Generic Card/CardTitle";
+import { imageDataProps } from "./mock_data/imageData";
 
 interface EventCardProps {
   img_data: imageDataProps;
@@ -38,7 +38,7 @@ export default function Card({
             className={`${is_large && "md:hidden"}`}
           />
           <CardHeader pretext={is_upcoming ? "Upcoming - " : ""}>
-            {date}
+            {new Date(date).toDateString().substring(3)}
           </CardHeader>
           <CardTitle> {title} </CardTitle>
           <CardSubtitle> {location} </CardSubtitle>

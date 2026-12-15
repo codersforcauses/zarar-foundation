@@ -4,7 +4,7 @@ import { CircleArrowLeft, CircleArrowRight, CircleSmall } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-import { imageDataProps } from "@/components/mock_data/imageData";
+import { imageDataProps } from "@/components/main/Card/mock_data/imageData";
 
 export interface CarouselProps {
   images: imageDataProps[];

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { imageDataProps } from "../../mock_data/imageData";
-import Carousel, { CarouselProps } from "../Carousel/Carousel";
+import Carousel, { CarouselProps } from "../../Carousel/Carousel";
+import { imageDataProps } from "../mock_data/imageData";
 
 interface CardImageProps {
   is_large: boolean;

@@ -5,8 +5,8 @@ export interface imageDataProps {
   content_type: string;
   file_size: number;
   alt_text: string;
-  width: number;
-  height: number;
+  width: number; // Not in database ERD
+  height: number; // Not in database ERD
   uploaded_at: string;
 }
 export const imagePlaceholder: { [index: number]: imageDataProps } = {
@@ -19,8 +19,6 @@ export const imagePlaceholder: { [index: number]: imageDataProps } = {
     alt_text: "A placeholder image featuring two brown and grey kittens.",
     width: 1920,
     height: 1285,
-    uploaded_at: new Date("2026-12-12T09:10:05+08:00")
-      .toDateString()
-      .substring(3),
+    uploaded_at: "2026-12-12T09:10:05+08:00",
   },
 };
