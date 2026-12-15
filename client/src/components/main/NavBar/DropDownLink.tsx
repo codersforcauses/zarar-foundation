@@ -5,7 +5,7 @@ import Link from "next/link";
 
 interface DropDownLinkProps {
   label: string;
-  href?: Url;
+  href: Url;
   onClick?: () => void;
 }
 
@@ -18,7 +18,7 @@ export default function DropDownLink({
     <Link
       className="hover:bg-line cursor-pointer bg-white p-4 transition"
       onClick={onClick}
-      href={href ? href : ""}
+      href={href}
     >
       {label}
     </Link>

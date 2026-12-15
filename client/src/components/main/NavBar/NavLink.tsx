@@ -40,7 +40,7 @@ export default function NavLink({
         </div>
       </Link>
       {isOpen && (
-        <div className="fixed my-2 -ml-1 flex flex-col bg-green-200">
+        <div className="fixed my-2 -ml-1 flex flex-col bg-white">
           {children}
         </div>
       )}

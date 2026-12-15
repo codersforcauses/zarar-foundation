@@ -35,8 +35,8 @@ export default function NavBar() {
             className="hover:underline"
           />
           <NavLink label="About Us" isDropDown className="hover:underline">
-            <DropDownLink label="this is a link" />
-            <DropDownLink label="this is another link" />
+            <DropDownLink label="this is a link" href="#" />
+            <DropDownLink label="this is another link" href="#" />
           </NavLink>
         </div>
       </div>
