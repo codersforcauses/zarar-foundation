@@ -4,11 +4,14 @@ import NavLink from "./NavLink";
 
 export default function NavBar() {
   return (
-    <nav className="sticky top-0 left-0 z-10 flex w-full justify-between bg-white p-6 font-serif">
+    <nav className="sticky top-0 left-0 z-10 flex max-h-24 w-full items-center justify-between bg-white px-6 py-4 font-serif">
       <MobileDrawer />
-      <p className="py-2"> LOGO </p>
+      <div className="text-forest justify-items-center py-2">
+        <p className="m-auto text-4xl leading-none">ZARAR</p>
+        <p className="text-lg leading-tight">FOUNDATION</p>
+      </div>
       <div className="hidden py-2 lg:block">
-        <div className="flex flex-row items-center justify-between space-x-6">
+        <div className="flex flex-row items-center justify-between space-x-7 text-lg">
           <NavLink label="Projects" isDropDown={false} />
           <NavLink label="News & Events" isDropDown={false} />
           <NavLink label="Get Involved" isDropDown={false} />

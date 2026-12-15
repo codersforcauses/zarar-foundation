@@ -10,7 +10,7 @@ export default function MobileDrawer() {
   return (
     <div className="py-2 lg:hidden">
       <button
-        className="cursor-pointer"
+        className="mr-8 cursor-pointer"
         onClick={() => {
           setIsOpen(true);
         }}
