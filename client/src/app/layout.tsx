@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
 
 import Footer from "@/components/main/footer";
+import NavBar from "@/components/main/NavBar/NavBar";
 import Providers from "@/components/main/providers";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${lora.variable} font-sans`}>
         <Providers>
+          <NavBar />
           <main>{children}</main>
           <Footer />
         </Providers>
