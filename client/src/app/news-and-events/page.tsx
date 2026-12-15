@@ -39,7 +39,7 @@ export default function NewsAndEventsPage() {
         <NewsCard
           img_data={imagePlaceholder[img_key_news]}
           category={categoryPlaceholder[category_key_news].name}
-          tag="Tag"
+          tag={tagPlaceholder[tag_key_news].name}
           date={newsPlaceholder[news_id].published_at}
           title={newsPlaceholder[news_id].title}
           content={newsPlaceholder[news_id].content}
