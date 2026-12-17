@@ -3,6 +3,7 @@
 import { Inter as FontSans } from "next/font/google";
 import { useState } from "react";
 
+import { Hero } from "@/components/ui/hero";
 import { usePings } from "@/hooks/pings";
 import { cn } from "@/lib/utils";
 
@@ -22,10 +23,11 @@ export default function Home() {
   return (
     <main
       className={cn(
-        "flex min-h-screen flex-col items-center gap-4 p-24 font-sans",
+        "flex min-h-screen flex-col items-center gap-4 font-sans",
         fontSans.variable,
       )}
     >
+      <Hero title="About Us" subtitle="About the Zarar Foundation" />
       <h1 className="text-primary text-3xl">Test title</h1>
       <Button onClick={() => setClicked(true)}>
         {isLoading ? "Loading" : "Ping"}
