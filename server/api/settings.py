@@ -52,7 +52,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "api.healthcheck",
-    "zarar_foundation"
+    "zarar_foundation",
+    "volunteers",
 ]
 
 MIDDLEWARE = [
