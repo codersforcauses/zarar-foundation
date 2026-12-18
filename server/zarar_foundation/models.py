@@ -1,4 +1,9 @@
+from datetime import date
+
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import F, Q
+from django.utils import timezone
 
 
 class MediaAsset(models.Model):
@@ -45,6 +50,19 @@ class SharedFields(models.Model):
 
     class Meta:
         abstract = True
+
+    def clean(self):
+        super().clean()
+        reject_future_published_at(self.status, self.published_at)
+
+
+def reject_future_published_at(status, published_at):
+    if (
+        status == SharedFields.Status.PUBLISHED
+        and published_at is not None
+        and published_at > timezone.now()
+    ):
+        raise ValidationError({"published_at": "Published at cannot be in the future."})
 
 
 class Category(models.Model):
@@ -172,3 +190,120 @@ class EventTag(models.Model):
 
     def __str__(self):
         return f"{self.event_id} / {self.tag_id}"
+
+
+class Initiative(SharedFields):
+    """A program or a project. Projects are rows with type 'project'."""
+
+    class Type(models.TextChoices):
+        PROGRAM = "program", "Program"
+        PROJECT = "project", "Project"
+
+    class ProjectStatus(models.TextChoices):
+        ACTIVE = "active", "Active"
+        COMPLETED = "completed", "Completed"
+
+    type = models.CharField(max_length=20, choices=Type.choices)
+    description = models.TextField(blank=True)
+    location = models.CharField(max_length=500, blank=True)
+    start_date = models.DateField(blank=True, null=True)
+    end_date = models.DateField(blank=True, null=True)
+    beneficiaries = models.TextField(blank=True)
+    progress_percentage = models.PositiveSmallIntegerField(default=0)
+    progress_description = models.TextField(blank=True)
+    project_status = models.CharField(
+        max_length=20,
+        choices=ProjectStatus.choices,
+        blank=True,
+        default="",
+    )
+    display_order = models.IntegerField(default=0)
+
+    class Meta:
+        db_table = "initiatives"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["id", "type"],
+                name="initiatives_id_type_uniq",
+                violation_error_message="This initiative id and type pair must be unique.",
+            ),
+            models.CheckConstraint(
+                condition=Q(end_date__isnull=True)
+                | Q(start_date__isnull=True)
+                | Q(end_date__gte=F("start_date")),
+                name="initiatives_end_after_start",
+                violation_error_message="End date must be on or after the start date.",
+            ),
+            models.CheckConstraint(
+                condition=Q(progress_percentage__gte=0, progress_percentage__lte=100),
+                name="initiatives_progress_range",
+                violation_error_message="Progress must be a whole number from 0 to 100.",
+            ),
+            models.CheckConstraint(
+                condition=Q(type="program", project_status="")
+                | Q(type="project", project_status__in=["active", "completed"]),
+                name="initiatives_status_by_type",
+                violation_error_message=(
+                    "A program must have no project status. "
+                    "A project must be active or completed."
+                ),
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["type", "status", "project_status"],
+                name="initiatives_type_status_idx",
+            ),
+        ]
+
+    def __str__(self):
+        return self.title
+
+
+class ProjectUpdate(models.Model):
+    """A dated update for one project. A project can have many of these."""
+
+    project_id = models.BigIntegerField()
+    project_type = models.CharField(max_length=20, default=Initiative.Type.PROJECT)
+    initiative = models.ForeignObject(
+        Initiative,
+        on_delete=models.CASCADE,
+        from_fields=["project_id", "project_type"],
+        to_fields=["id", "type"],
+        related_name="updates",
+    )
+    title = models.CharField(max_length=255, blank=True)
+    content = models.TextField()
+    update_date = models.DateField(default=date.today)
+    status = models.CharField(
+        max_length=20,
+        choices=SharedFields.Status.choices,
+        default=SharedFields.Status.DRAFT,
+    )
+    published_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "project_updates"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(project_type="project"),
+                name="project_updates_type_project",
+                violation_error_message="An update can only belong to a project.",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["project_id", "update_date"], name="project_updates_date_idx"),
+            models.Index(
+                fields=["project_id", "status", "published_at"],
+                name="project_updates_status_idx",
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        reject_future_published_at(self.status, self.published_at)
+
+    def __str__(self):
+        return self.title or str(self.update_date)

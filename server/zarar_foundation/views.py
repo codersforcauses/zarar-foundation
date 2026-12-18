@@ -1,7 +1,7 @@
 from rest_framework import generics
 
-from .models import Event, News
-from .serializers import EventSerializer, NewsSerializer
+from .models import Event, Initiative, News
+from .serializers import EventSerializer, NewsSerializer, ProgramSerializer, ProjectSerializer
 
 
 class NewsListAPIView(generics.ListAPIView):
@@ -31,4 +31,40 @@ class EventDetailAPIView(generics.RetrieveAPIView):
 
     queryset = Event.objects.all()
     serializer_class = EventSerializer
+    lookup_url_kwarg = "id"
+
+
+class ProjectListAPIView(generics.ListAPIView):
+    """GET /api/projects/ returns published projects, display order first."""
+
+    queryset = Initiative.objects.filter(
+        type=Initiative.Type.PROJECT,
+        status=Initiative.Status.PUBLISHED,
+    ).order_by("display_order", "title")
+    serializer_class = ProjectSerializer
+
+
+class ProjectDetailAPIView(generics.RetrieveAPIView):
+    """GET /api/projects/<id>/ returns one project."""
+
+    queryset = Initiative.objects.filter(type=Initiative.Type.PROJECT)
+    serializer_class = ProjectSerializer
+    lookup_url_kwarg = "id"
+
+
+class ProgramListAPIView(generics.ListAPIView):
+    """GET /api/programs/ returns published programs, display order first."""
+
+    queryset = Initiative.objects.filter(
+        type=Initiative.Type.PROGRAM,
+        status=Initiative.Status.PUBLISHED,
+    ).order_by("display_order", "title")
+    serializer_class = ProgramSerializer
+
+
+class ProgramDetailAPIView(generics.RetrieveAPIView):
+    """GET /api/programs/<id>/ returns one program."""
+
+    queryset = Initiative.objects.filter(type=Initiative.Type.PROGRAM)
+    serializer_class = ProgramSerializer
     lookup_url_kwarg = "id"
