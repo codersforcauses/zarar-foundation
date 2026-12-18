@@ -23,7 +23,8 @@ from django.urls import path, include
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/healthcheck/", include(("api.healthcheck.urls"))),
-    path("api/", include(("zarar_foundation.urls")))
+    path("api/", include(("zarar_foundation.urls"))),
+    path("api/", include(("volunteers.urls"))),
 ]
 
 if settings.DEBUG:
