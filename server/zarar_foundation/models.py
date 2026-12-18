@@ -18,6 +18,35 @@ class MediaAsset(models.Model):
         return self.original_filename
 
 
+class SharedFields(models.Model):
+    """Shared fields for News, Events, and Projects."""
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        PUBLISHED = "published", "Published"
+
+    cover_image = models.ForeignKey(
+        MediaAsset,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="%(class)s_covers",
+    )
+    title = models.CharField(max_length=255)
+    slug = models.SlugField(max_length=255, unique=True)
+    summary = models.TextField(blank=True)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.DRAFT,
+    )
+    published_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
 class Category(models.Model):
     """A label for news or events. The same name can exist once per content type."""
 
@@ -57,12 +86,8 @@ class Tag(models.Model):
         return self.name
 
 
-class News(models.Model):
+class News(SharedFields):
     """A news article staff can draft or publish."""
-
-    class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        PUBLISHED = "published", "Published"
 
     category = models.ForeignKey(
         Category,
@@ -71,25 +96,7 @@ class News(models.Model):
         null=True,
         related_name="news_articles",
     )
-    cover_image = models.ForeignKey(
-        MediaAsset,
-        on_delete=models.SET_NULL,
-        blank=True,
-        null=True,
-        related_name="news_covers",
-    )
-    title = models.CharField(max_length=255)
-    slug = models.SlugField(max_length=255, unique=True)
-    summary = models.TextField(blank=True)
     content = models.TextField()
-    status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.DRAFT,
-    )
-    published_at = models.DateTimeField(blank=True, null=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "news"
