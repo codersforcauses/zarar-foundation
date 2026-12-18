@@ -1,17 +1,29 @@
 import tempfile
+from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.utils import timezone
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import MediaAsset, News
+from .models import Event, MediaAsset, News
 
 User = get_user_model()
 
 
 def news_article(title, slug, status=News.Status.DRAFT):
     return News.objects.create(title=title, slug=slug, content=title, status=status)
+
+
+def event_item(title, slug, status=Event.Status.DRAFT, start_at=None):
+    return Event.objects.create(
+        title=title,
+        slug=slug,
+        description=title,
+        status=status,
+        start_at=start_at or timezone.now(),
+    )
 
 
 def uploaded_asset(name="cat.jpg"):
@@ -80,17 +92,22 @@ class NewsAdminTests(MediaAndHostMixin, TestCase):
         self.assertContains(response, asset.file_path.url)
 
 
-# API tests. GET returns every article, and GET by id returns one article.
+# API tests. GET returns published articles, newest first. GET by id returns one article.
 class NewsAPITests(MediaAndHostMixin, TestCase):
-    def test_list_returns_draft_and_published_articles(self):
+    def test_list_returns_published_articles_newest_first(self):
         news_article("Draft News", "draft-news")
-        news_article("Published News", "published-news", status=News.Status.PUBLISHED)
+        older = news_article("Older News", "older-news", status=News.Status.PUBLISHED)
+        newer = news_article("Newer News", "newer-news", status=News.Status.PUBLISHED)
+        older.published_at = timezone.now() - timedelta(days=2)
+        newer.published_at = timezone.now()
+        older.save(update_fields=["published_at"])
+        newer.save(update_fields=["published_at"])
 
         response = self.client.get(reverse("news-list"))
 
         self.assertEqual(response.status_code, 200)
         titles = [item["title"] for item in response.json()]
-        self.assertEqual(titles, ["Draft News", "Published News"])
+        self.assertEqual(titles, ["Newer News", "Older News"])
 
     def test_detail_returns_the_article_with_that_id(self):
         article = news_article("White Cat", "white-cat")
@@ -103,5 +120,78 @@ class NewsAPITests(MediaAndHostMixin, TestCase):
 
     def test_detail_returns_404_for_an_unknown_id(self):
         response = self.client.get(reverse("news-detail", args=[999999]))
+
+        self.assertEqual(response.status_code, 404)
+
+
+# Admin tests. Staff search the event list and unpublish an event.
+class EventAdminTests(MediaAndHostMixin, TestCase):
+    def setUp(self):
+        super().setUp()
+        self.staff = User.objects.create_superuser(
+            username="staff",
+            email="staff@example.com",
+            password="Password123!",
+        )
+        self.client.force_login(self.staff)
+        self.list_url = reverse("admin:zarar_foundation_event_changelist")
+
+    def test_search_finds_the_matching_event(self):
+        event_item("Alpha Fair", "alpha-fair")
+        event_item("Beta Fair", "beta-fair")
+
+        response = self.client.get(self.list_url, {"q": "Alpha"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Alpha Fair")
+        self.assertNotContains(response, "Beta Fair")
+
+    def test_unpublish_action_sets_status_back_to_draft(self):
+        item = event_item("Published Event", "published-event", status=Event.Status.PUBLISHED)
+
+        response = self.client.post(
+            self.list_url,
+            {"action": "unpublish_selected", "_selected_action": [str(item.pk)]},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        item.refresh_from_db()
+        self.assertEqual(item.status, Event.Status.DRAFT)
+
+
+# API tests. GET returns published events, soonest first. GET by id returns one event.
+class EventAPITests(MediaAndHostMixin, TestCase):
+    def test_list_returns_published_events_soonest_first(self):
+        event_item("Draft Event", "draft-event")
+        later = event_item(
+            "Later Event",
+            "later-event",
+            status=Event.Status.PUBLISHED,
+            start_at=timezone.now() + timedelta(days=3),
+        )
+        sooner = event_item(
+            "Sooner Event",
+            "sooner-event",
+            status=Event.Status.PUBLISHED,
+            start_at=timezone.now(),
+        )
+
+        response = self.client.get(reverse("event-list"))
+
+        self.assertEqual(response.status_code, 200)
+        titles = [item["title"] for item in response.json()]
+        self.assertEqual(titles, [sooner.title, later.title])
+
+    def test_detail_returns_the_event_with_that_id(self):
+        item = event_item("Open Day", "open-day")
+
+        response = self.client.get(reverse("event-detail", args=[item.pk]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["title"], "Open Day")
+        self.assertEqual(response.json()["status"], "draft")
+
+    def test_detail_returns_404_for_an_unknown_id(self):
+        response = self.client.get(reverse("event-detail", args=[999999]))
 
         self.assertEqual(response.status_code, 404)

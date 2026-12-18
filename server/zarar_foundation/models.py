@@ -122,3 +122,53 @@ class NewsTag(models.Model):
 
     def __str__(self):
         return f"{self.news_id} / {self.tag_id}"
+
+
+class Event(SharedFields):
+    """An event staff can draft or publish."""
+
+    class RegistrationMode(models.TextChoices):
+        NONE = "none", "None"
+        INTERNAL = "internal", "Internal"
+        EXTERNAL = "external", "External"
+
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="events",
+    )
+    description = models.TextField(blank=True)
+    location = models.CharField(max_length=500, blank=True)
+    start_at = models.DateTimeField()
+    end_at = models.DateTimeField(blank=True, null=True)
+    registration_mode = models.CharField(
+        max_length=20,
+        choices=RegistrationMode.choices,
+        default=RegistrationMode.NONE,
+    )
+    external_registration_url = models.URLField(max_length=2048, blank=True)
+
+    class Meta:
+        db_table = "events"
+        indexes = [
+            models.Index(fields=["status", "start_at"], name="events_status_start_idx"),
+        ]
+
+    def __str__(self):
+        return self.title
+
+
+class EventTag(models.Model):
+    """The link between one event and one tag."""
+
+    pk = models.CompositePrimaryKey("event_id", "tag_id")
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="event_tags")
+    tag = models.ForeignKey(Tag, on_delete=models.CASCADE, related_name="event_tags")
+
+    class Meta:
+        db_table = "event_tags"
+
+    def __str__(self):
+        return f"{self.event_id} / {self.tag_id}"

@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import Category, MediaAsset, News, NewsTag, Tag
+from .models import Category, Event, EventTag, MediaAsset, News, NewsTag, Tag
 
 
 def image_preview(file_field):
@@ -97,3 +97,43 @@ class NewsAdmin(admin.ModelAdmin):
     @admin.action(description="Unpublish selected news")
     def unpublish_selected(self, request, queryset):
         queryset.update(status=News.Status.DRAFT)
+
+
+class EventTagInline(admin.TabularInline):
+    model = EventTag
+    extra = 1
+    autocomplete_fields = ("tag",)
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = ("title", "status", "category", "start_at", "published_at")
+    list_filter = ("status", "category")
+    list_editable = ("status",)
+    search_fields = ("title", "summary", "description", "location")
+    prepopulated_fields = {"slug": ("title",)}
+    autocomplete_fields = ("category", "cover_image")
+    readonly_fields = ("created_at", "updated_at", "cover_preview")
+    inlines = (EventTagInline,)
+    actions = ("unpublish_selected",)
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "category", "summary", "description")}),
+        ("When and where", {"fields": ("location", "start_at", "end_at")}),
+        ("Cover image", {"fields": ("cover_image", "cover_preview")}),
+        (
+            "Registration",
+            {"fields": ("registration_mode", "external_registration_url")},
+        ),
+        ("Publishing", {"fields": ("status", "published_at")}),
+        ("Timestamps", {"fields": ("created_at", "updated_at")}),
+    )
+
+    @admin.display(description="Cover preview")
+    def cover_preview(self, obj):
+        if not obj.cover_image_id:
+            return "No image"
+        return image_preview(obj.cover_image.file_path)
+
+    @admin.action(description="Unpublish selected events")
+    def unpublish_selected(self, request, queryset):
+        queryset.update(status=Event.Status.DRAFT)
