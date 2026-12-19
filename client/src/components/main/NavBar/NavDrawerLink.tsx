@@ -1,18 +1,55 @@
-import { ChevronRight } from "lucide-react";
-import { Url } from "next/dist/shared/lib/router/router";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import React, { useState } from "react";
 
-import NavLink from "./NavLink";
-
-interface NavDrawerLinkProps {
+interface NavDrawerLinkProps extends React.PropsWithChildren {
   label: string;
-  href: Url;
+  isDropDown?: boolean;
+  className?: string;
+  href?: string;
 }
 
-export default function NavDrawerLink({ label, href }: NavDrawerLinkProps) {
+export default function NavDrawerLink({
+  label,
+  isDropDown,
+  href,
+  children,
+  className,
+}: NavDrawerLinkProps) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  function formatSideChevron(): React.ReactElement {
+    if (isOpen)
+      return (
+        <ChevronDown
+          className="self-start justify-self-end"
+          strokeWidth={1.75}
+        />
+      );
+    return <ChevronRight className="self-start" strokeWidth={1.75} />;
+  }
   return (
-    <div className="border-b-line flex cursor-pointer justify-between border-b py-2 hover:underline">
-      <NavLink label={label} isDropDown={false} href={href} />
-      <ChevronRight className="self-center" strokeWidth={1.75} />
-    </div>
+    <>
+      <div
+        onClick={() => setIsOpen(!isOpen)}
+        className={`border-b-line flex cursor-pointer justify-between border-b p-2 ${className} hover:bg-sage transition`}
+      >
+        <Link
+          className="cursor-pointer"
+          onClick={
+            isDropDown
+              ? () => {
+                  setIsOpen(!isOpen);
+                }
+              : () => {}
+          }
+          href={href ? href : ""}
+        >
+          <div>{label}</div>
+        </Link>
+        {isDropDown && formatSideChevron()}
+      </div>
+      {isOpen && <div className="ml-2"> {children} </div>}
+    </>
   );
 }

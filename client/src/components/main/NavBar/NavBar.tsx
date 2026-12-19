@@ -1,7 +1,8 @@
+"use client";
 import Link from "next/link";
 
-import DropDownLink from "./DropDownLink";
 import MobileDrawer from "./MobileDrawer";
+import NavDrawerLink from "./NavDrawerLink";
 import NavLink from "./NavLink";
 
 export default function NavBar() {
@@ -35,8 +36,10 @@ export default function NavBar() {
             className="hover:underline"
           />
           <NavLink label="About Us" isDropDown className="hover:underline">
-            <DropDownLink label="this is a link" href="#" />
-            <DropDownLink label="this is another link" href="#" />
+            <div className="fixed my-2 -ml-1 flex w-48 flex-col bg-white p-2 text-wrap">
+              <NavDrawerLink label="this is a link" href="#" />
+              <NavDrawerLink label="this is another link" href="#" />
+            </div>
           </NavLink>
         </div>
       </div>

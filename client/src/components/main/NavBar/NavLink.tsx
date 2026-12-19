@@ -10,6 +10,7 @@ interface NavLinkProps extends React.PropsWithChildren {
   isDropDown: boolean;
   href?: Url;
   className?: string;
+  onClick?: () => void;
 }
 
 export default function NavLink({
@@ -39,11 +40,7 @@ export default function NavLink({
           {isDropDown && <ChevronDown size={20} className="mt-1" />}
         </div>
       </Link>
-      {isOpen && (
-        <div className="fixed my-2 -ml-1 flex flex-col bg-white">
-          {children}
-        </div>
-      )}
+      {isOpen && <div> {children} </div>}
     </div>
   );
 }

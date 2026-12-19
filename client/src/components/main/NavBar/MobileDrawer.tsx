@@ -34,7 +34,7 @@ export default function MobileDrawer() {
       </button>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 transition">
-          <div className="fixed top-0 left-0 flex h-fit w-55 flex-col bg-white p-2 text-lg text-black transition md:w-[70%] md:text-xl">
+          <div className="fixed top-0 left-0 flex h-full w-[70%] flex-col bg-white p-2 text-lg text-black transition md:text-xl">
             <button
               className="cursor-pointer self-end py-2"
               onClick={() => {
@@ -48,7 +48,10 @@ export default function MobileDrawer() {
             <NavDrawerLink label="Projects" href="#" />
             <NavDrawerLink label="News & Events" href="#" />
             <NavDrawerLink label="Get Involved" href="#" />
-            <NavDrawerLink label="About Us" href="#" />
+            <NavDrawerLink label="About Us" href="#" isDropDown>
+              <NavDrawerLink label="this is a link" href="#" />
+              <NavDrawerLink label="this is another link" href="#" />
+            </NavDrawerLink>
             <NavDrawerLink label="Contact" href="#" />
           </div>
         </div>
