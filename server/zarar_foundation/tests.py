@@ -8,7 +8,17 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 
-from .models import Event, Initiative, MediaAsset, News, ProjectUpdate, SharedFields
+from .models import (
+    Category,
+    Event,
+    Initiative,
+    MediaAsset,
+    News,
+    NewsTag,
+    ProjectUpdate,
+    SharedFields,
+    Tag,
+)
 from .serializers import ProgramSerializer, ProjectSerializer
 
 User = get_user_model()
@@ -108,14 +118,14 @@ class NewsAdminTests(MediaAndHostMixin, TestCase):
         self.assertContains(response, asset.file_path.url)
 
 
-# API tests. GET returns published articles, newest first. GET by id returns one article.
+# API tests. The public API only ever returns published articles, looked up by slug.
 class NewsAPITests(MediaAndHostMixin, TestCase):
-    def test_list_returns_published_articles_newest_first(self):
+    def test_list_returns_only_published_articles_newest_first(self):
         news_article("Draft News", "draft-news")
         older = news_article("Older News", "older-news", status=News.Status.PUBLISHED)
         newer = news_article("Newer News", "newer-news", status=News.Status.PUBLISHED)
         older.published_at = timezone.now() - timedelta(days=2)
-        newer.published_at = timezone.now()
+        newer.published_at = timezone.now() - timedelta(days=1)
         older.save(update_fields=["published_at"])
         newer.save(update_fields=["published_at"])
 
@@ -125,19 +135,104 @@ class NewsAPITests(MediaAndHostMixin, TestCase):
         titles = [item["title"] for item in response.json()]
         self.assertEqual(titles, ["Newer News", "Older News"])
 
-    def test_detail_returns_the_article_with_that_id(self):
-        article = news_article("White Cat", "white-cat")
+    def test_list_hides_articles_with_a_future_publish_date(self):
+        article = news_article("Future News", "future-news", status=News.Status.PUBLISHED)
+        News.objects.filter(pk=article.pk).update(
+            published_at=timezone.now() + timedelta(days=1)
+        )
 
-        response = self.client.get(reverse("news-detail", args=[article.pk]))
+        response = self.client.get(reverse("news-list"))
+
+        self.assertEqual(response.json(), [])
+
+    def test_list_can_exclude_one_article_and_limit_the_count(self):
+        for number in range(5):
+            news_article(f"News {number}", f"news-{number}", status=News.Status.PUBLISHED)
+
+        response = self.client.get(reverse("news-list"), {"exclude": "news-0", "limit": "3"})
+
+        slugs = [item["slug"] for item in response.json()]
+        self.assertEqual(len(slugs), 3)
+        self.assertNotIn("news-0", slugs)
+
+    def test_list_leaves_out_the_full_article_text(self):
+        news_article("Card News", "card-news", status=News.Status.PUBLISHED)
+
+        item = self.client.get(reverse("news-list")).json()[0]
+
+        self.assertNotIn("content", item)
+
+    def test_detail_returns_a_published_article_by_slug_with_its_related_data(self):
+        category = Category.objects.create(
+            name="Education", slug="education", content_type=Category.ContentType.NEWS
+        )
+        tag = Tag.objects.create(name="Kenya", slug="kenya")
+        asset = uploaded_asset()
+        asset.alt_text = "Students in a classroom"
+        asset.save()
+        article = news_article("White Cat", "white-cat", status=News.Status.PUBLISHED)
+        article.category = category
+        article.cover_image = asset
+        article.save()
+        NewsTag.objects.create(news=article, tag=tag)
+
+        response = self.client.get(reverse("news-detail", args=["white-cat"]))
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["title"], "White Cat")
-        self.assertEqual(response.json()["status"], "draft")
+        body = response.json()
+        self.assertEqual(body["title"], "White Cat")
+        self.assertEqual(body["content"], "White Cat")
+        self.assertEqual(body["category"], {"id": category.id, "name": "Education", "slug": "education"})
+        self.assertEqual(body["tags"], [{"id": tag.id, "name": "Kenya", "slug": "kenya"}])
+        self.assertTrue(body["cover_image"]["url"].startswith("http://testserver/media/assets/"))
+        self.assertEqual(body["cover_image"]["alt_text"], "Students in a classroom")
+        self.assertNotIn("status", body)
 
-    def test_detail_returns_404_for_an_unknown_id(self):
-        response = self.client.get(reverse("news-detail", args=[999999]))
+    def test_detail_returns_null_for_missing_optional_fields(self):
+        news_article("Plain News", "plain-news", status=News.Status.PUBLISHED)
+
+        body = self.client.get(reverse("news-detail", args=["plain-news"])).json()
+
+        self.assertIsNone(body["category"])
+        self.assertIsNone(body["cover_image"])
+        self.assertEqual(body["tags"], [])
+        self.assertEqual(body["summary"], "")
+
+    def test_detail_returns_404_for_a_draft(self):
+        news_article("Secret Draft", "secret-draft")
+
+        response = self.client.get(reverse("news-detail", args=["secret-draft"]))
 
         self.assertEqual(response.status_code, 404)
+
+    def test_detail_returns_404_for_an_unknown_slug(self):
+        response = self.client.get(reverse("news-detail", args=["does-not-exist"]))
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_publishing_without_a_date_sets_the_date_to_now(self):
+        article = news_article("Quick Publish", "quick-publish", status=News.Status.PUBLISHED)
+
+        self.assertIsNotNone(article.published_at)
+        self.assertLessEqual(article.published_at, timezone.now())
+
+    def test_publishing_a_draft_with_update_fields_also_saves_the_date(self):
+        article = news_article("Later Publish", "later-publish")
+        article.status = News.Status.PUBLISHED
+        article.save(update_fields=["status"])
+
+        article.refresh_from_db()
+        self.assertIsNotNone(article.published_at)
+
+    def test_list_runs_a_fixed_number_of_queries(self):
+        tag = Tag.objects.create(name="Kenya", slug="kenya")
+        for number in range(5):
+            article = news_article(f"News {number}", f"news-{number}", status=News.Status.PUBLISHED)
+            NewsTag.objects.create(news=article, tag=tag)
+
+        # 1 query for the articles (with category and image joined) + 1 for the tags.
+        with self.assertNumQueries(2):
+            self.client.get(reverse("news-list"))
 
 
 # Admin tests. Staff search the event list and unpublish an event.

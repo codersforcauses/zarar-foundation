@@ -105,6 +105,16 @@ class Tag(models.Model):
         return self.name
 
 
+class NewsQuerySet(models.QuerySet):
+    def published(self):
+        """Articles the public may see: status Published and a publish date that has arrived."""
+        return self.filter(
+            status=SharedFields.Status.PUBLISHED,
+            published_at__isnull=False,
+            published_at__lte=timezone.now(),
+        )
+
+
 class News(SharedFields):
     """A news article staff can draft or publish."""
 
@@ -117,6 +127,9 @@ class News(SharedFields):
     )
     content = models.TextField()
 
+    # News.objects.published() returns only what the public may see.
+    objects = NewsQuerySet.as_manager()
+
     class Meta:
         db_table = "news"
         verbose_name = "news"
@@ -128,6 +141,16 @@ class News(SharedFields):
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        # Publishing without a date uses "now", so the article does not stay
+        # hidden from the public API by accident.
+        if self.status == self.Status.PUBLISHED and self.published_at is None:
+            self.published_at = timezone.now()
+            update_fields = kwargs.get("update_fields")
+            if update_fields is not None:
+                kwargs["update_fields"] = {*update_fields, "published_at"}
+        super().save(*args, **kwargs)
 
 
 class NewsTag(models.Model):

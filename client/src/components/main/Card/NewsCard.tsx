@@ -2,19 +2,20 @@ import CardBackground from "./Generic Card/CardBackground";
 import CardButton from "./Generic Card/CardButton";
 import CardContent from "./Generic Card/CardContent";
 import CardHeader from "./Generic Card/CardHeader";
-import CardImage from "./Generic Card/CardImage";
+import CardImage, { CardImageData } from "./Generic Card/CardImage";
 import CardSubtitle from "./Generic Card/CardSubtitle";
 import CardTitle from "./Generic Card/CardTitle";
-import { imageDataProps } from "./mock_data/imageData";
 
 interface NewsCardProps {
-  img_data: imageDataProps;
+  img_data?: CardImageData;
   category: string;
   tag: string;
   date: string;
   title: string;
   content: string;
   is_large: boolean;
+  /** Where "Read More" goes, e.g. newsArticleHref(article.slug). */
+  href?: string;
 }
 
 export default function NewsCard({
@@ -25,6 +26,7 @@ export default function NewsCard({
   title,
   content,
   is_large,
+  href,
 }: NewsCardProps) {
   return (
     <CardBackground is_large={is_large}>
@@ -47,7 +49,9 @@ export default function NewsCard({
           </CardSubtitle>
           <CardContent body_truncated> {content} </CardContent>
         </div>
-        <CardButton> Read More </CardButton>
+        <CardButton href={href} label={title}>
+          Read More
+        </CardButton>
       </div>
       {is_large && <CardImage is_large={true} img={img_data} />}
     </CardBackground>
