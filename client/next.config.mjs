@@ -8,6 +8,10 @@ const isWindowsDevContainer = () =>
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Host for placeholder images
+  images: {
+    remotePatterns: [new URL("https://picsum.photos/**")],
+  },
   // dumb fix for windows docker
   webpack: isWindowsDevContainer()
     ? (config) => {
