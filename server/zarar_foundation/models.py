@@ -4,7 +4,8 @@ from django.db import models
 class MediaAsset(models.Model):
     """A file stored under media/. News uses one of these as its cover image."""
 
-    file_path = models.FileField(upload_to="assets", max_length=500, unique=True)
+    file_path = models.FileField(
+        upload_to="assets", max_length=500, unique=True)
     original_filename = models.CharField(max_length=255)
     content_type = models.CharField(max_length=100, blank=True)
     file_size = models.BigIntegerField(blank=True, null=True)
@@ -96,7 +97,8 @@ class News(models.Model):
         verbose_name = "news"
         verbose_name_plural = "news"
         indexes = [
-            models.Index(fields=["status", "published_at"], name="news_status_published_idx"),
+            models.Index(fields=["status", "published_at"],
+                         name="news_status_published_idx"),
         ]
 
     def __str__(self):
@@ -107,8 +109,10 @@ class NewsTag(models.Model):
     """The link between one news article and one tag."""
 
     pk = models.CompositePrimaryKey("news_id", "tag_id")
-    news = models.ForeignKey(News, on_delete=models.CASCADE, related_name="news_tags")
-    tag = models.ForeignKey(Tag, on_delete=models.CASCADE, related_name="news_tags")
+    news = models.ForeignKey(
+        News, on_delete=models.CASCADE, related_name="news_tags")
+    tag = models.ForeignKey(
+        Tag, on_delete=models.CASCADE, related_name="news_tags")
 
     class Meta:
         db_table = "news_tags"
