@@ -7,7 +7,7 @@ import { useState } from "react";
 
 interface NavLinkProps extends React.PropsWithChildren {
   label: string;
-  isDropDown: boolean;
+  isDropDown?: boolean;
   href?: Url;
   className?: string;
   onClick?: () => void;
@@ -40,7 +40,11 @@ export default function NavLink({
           {isDropDown && <ChevronDown size={20} className="mt-1" />}
         </div>
       </Link>
-      {isOpen && <div> {children} </div>}
+      {isOpen && (
+        <div className="fixed my-2 -ml-1 flex w-48 flex-col bg-white p-2 text-wrap">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

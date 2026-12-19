@@ -33,8 +33,8 @@ export default function MobileDrawer() {
         </svg>
       </button>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 transition">
-          <div className="fixed top-0 left-0 flex h-full w-[70%] flex-col bg-white p-2 text-lg text-black transition md:text-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-brightness-50 transition">
+          <div className="fixed top-0 left-0 flex h-full w-[70%] flex-col bg-white p-2 text-lg text-black md:text-xl">
             <button
               className="cursor-pointer self-end py-2"
               onClick={() => {
