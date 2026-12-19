@@ -1,10 +1,46 @@
 from rest_framework import serializers
 
-from .models import Event, Initiative, News, ProjectUpdate, SharedFields
+from .models import (
+    Category,
+    Event,
+    Initiative,
+    MediaAsset,
+    News,
+    ProjectUpdate,
+    SharedFields,
+)
 
 
-class NewsSerializer(serializers.ModelSerializer):
-    """JSON for one news article. Category and cover image are returned as ids."""
+class CategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Category
+        fields = ["id", "name", "slug"]
+
+
+class CoverImageSerializer(serializers.ModelSerializer):
+    """The cover image as a full URL plus its alt text."""
+
+    url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = MediaAsset
+        fields = ["url", "alt_text"]
+
+    def get_url(self, asset):
+        if not asset.file_path:
+            return None
+        url = asset.file_path.url
+        request = self.context.get("request")
+        # The frontend runs on another host, so it needs the full address.
+        return request.build_absolute_uri(url) if request else url
+
+
+class NewsListSerializer(serializers.ModelSerializer):
+    """What a news card needs. Leaves out the full article to keep lists small."""
+
+    category = CategorySerializer(read_only=True)
+    cover_image = CoverImageSerializer(read_only=True)
+    tags = serializers.SerializerMethodField()
 
     class Meta:
         model = News
@@ -13,12 +49,25 @@ class NewsSerializer(serializers.ModelSerializer):
             "title",
             "slug",
             "summary",
-            "content",
-            "status",
             "published_at",
             "category",
             "cover_image",
+            "tags",
         ]
+
+    def get_tags(self, article):
+        # news_tags (and each tag) are prefetched in the view, so this runs no extra query.
+        return [
+            {"id": link.tag.id, "name": link.tag.name, "slug": link.tag.slug}
+            for link in article.news_tags.all()
+        ]
+
+
+class NewsDetailSerializer(NewsListSerializer):
+    """Everything the article page shows, including the full text."""
+
+    class Meta(NewsListSerializer.Meta):
+        fields = NewsListSerializer.Meta.fields + ["content", "updated_at"]
 
 
 class EventSerializer(serializers.ModelSerializer):

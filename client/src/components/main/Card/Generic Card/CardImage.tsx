@@ -3,10 +3,16 @@ import Image from "next/image";
 import Carousel, { CarouselProps } from "../../Carousel/Carousel";
 import { imageDataProps } from "../mock_data/imageData";
 
+/** The image fields the card needs. API images and the mock data both fit. */
+export type CardImageData = Pick<
+  imageDataProps,
+  "file_path" | "alt_text" | "width" | "height"
+>;
+
 interface CardImageProps {
   is_large: boolean;
   carousel_img?: CarouselProps["images"];
-  img?: imageDataProps;
+  img?: CardImageData;
   className?: string;
 }
 

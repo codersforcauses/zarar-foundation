@@ -1,9 +1,17 @@
-from .emails import send_application_received, send_admin_notification
 import logging
+
+from django.db.models import Prefetch
 from rest_framework import generics
 
-from .models import Event, Initiative, News
-from .serializers import EventSerializer, NewsSerializer, ProgramSerializer, ProjectSerializer
+from .emails import send_admin_notification, send_application_received
+from .models import Event, Initiative, News, NewsTag
+from .serializers import (
+    EventSerializer,
+    NewsDetailSerializer,
+    NewsListSerializer,
+    ProgramSerializer,
+    ProjectSerializer,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -27,19 +35,57 @@ def safe_send(application):
         )
 
 
-class NewsListAPIView(generics.ListAPIView):
-    """GET /api/news/ returns published articles, newest first."""
+def published_news():
+    """Published articles, newest first, with category, cover image and tags loaded up front."""
+    return (
+        News.objects.published()
+        .select_related("category", "cover_image")
+        .prefetch_related(
+            Prefetch(
+                "news_tags",
+                queryset=NewsTag.objects.select_related("tag").order_by("tag__name"),
+            )
+        )
+        .order_by("-published_at", "-id")
+    )
 
-    queryset = News.objects.filter(status=News.Status.PUBLISHED).order_by("-published_at")
-    serializer_class = NewsSerializer
+
+class NewsListAPIView(generics.ListAPIView):
+    """GET /api/news/ returns published articles, newest first.
+
+    Optional query parameters:
+    - exclude=<slug>  leave out one article (the article page uses this for
+      "More News Stories", so the current article is not repeated)
+    - limit=<n>       return at most n articles
+    """
+
+    serializer_class = NewsListSerializer
+
+    def get_queryset(self):
+        queryset = published_news()
+
+        exclude = self.request.query_params.get("exclude")
+        if exclude:
+            queryset = queryset.exclude(slug=exclude)
+
+        limit = self.request.query_params.get("limit")
+        if limit and limit.isdigit() and int(limit) > 0:
+            queryset = queryset[: int(limit)]
+
+        return queryset
 
 
 class NewsDetailAPIView(generics.RetrieveAPIView):
-    """GET /api/news/<id>/ returns one news article."""
+    """GET /api/news/<slug>/ returns one published article.
 
-    queryset = News.objects.all()
-    serializer_class = NewsSerializer
-    lookup_url_kwarg = "id"
+    Drafts and unknown slugs both return 404, so the public cannot tell a draft exists.
+    """
+
+    serializer_class = NewsDetailSerializer
+    lookup_field = "slug"
+
+    def get_queryset(self):
+        return published_news()
 
 
 class EventListAPIView(generics.ListAPIView):
