@@ -27,7 +27,12 @@ export default function Home() {
         fontSans.variable,
       )}
     >
-      <Hero title="About Us" subtitle="About the Zarar Foundation" />
+      <Hero
+        img_src="/demo-background.jpg"
+        img_alt="Demo img"
+        title="About Us"
+        subtitle="About the Zarar Foundation"
+      />
       <h1 className="text-primary text-3xl">Test title</h1>
       <Button onClick={() => setClicked(true)}>
         {isLoading ? "Loading" : "Ping"}
