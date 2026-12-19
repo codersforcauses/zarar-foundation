@@ -2,20 +2,20 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 
-interface NavDrawerLinkProps extends React.PropsWithChildren {
+interface NavLinkBlockProps extends React.PropsWithChildren {
   label: string;
   isDropDown?: boolean;
   className?: string;
   href?: string;
 }
 
-export default function NavDrawerLink({
+export default function NavLinkBlock({
   label,
   isDropDown,
   href,
   children,
   className,
-}: NavDrawerLinkProps) {
+}: NavLinkBlockProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   function formatSideChevron(): React.ReactElement {

@@ -2,8 +2,8 @@
 import Link from "next/link";
 
 import MobileDrawer from "./MobileDrawer";
-import NavDrawerLink from "./NavDrawerLink";
 import NavLink from "./NavLink";
+import NavLinkBlock from "./NavLinkBlock";
 
 export default function NavBar() {
   return (
@@ -37,8 +37,8 @@ export default function NavBar() {
           />
           <NavLink label="About Us" isDropDown className="hover:underline">
             <div className="fixed my-2 -ml-1 flex w-48 flex-col bg-white p-2 text-wrap">
-              <NavDrawerLink label="this is a link" href="#" />
-              <NavDrawerLink label="this is another link" href="#" />
+              <NavLinkBlock label="this is a link" href="#" />
+              <NavLinkBlock label="this is another link" href="#" />
             </div>
           </NavLink>
         </div>

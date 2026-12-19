@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
-import NavDrawerLink from "./NavDrawerLink";
+import NavLinkBlock from "./NavLinkBlock";
 
 export default function MobileDrawer() {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,15 +44,15 @@ export default function MobileDrawer() {
               <X size={20} strokeWidth={1.75} />
             </button>
             <hr className="text-line" />
-            <NavDrawerLink label="Home" href="#" />
-            <NavDrawerLink label="Projects" href="#" />
-            <NavDrawerLink label="News & Events" href="#" />
-            <NavDrawerLink label="Get Involved" href="#" />
-            <NavDrawerLink label="About Us" href="#" isDropDown>
-              <NavDrawerLink label="this is a link" href="#" />
-              <NavDrawerLink label="this is another link" href="#" />
-            </NavDrawerLink>
-            <NavDrawerLink label="Contact" href="#" />
+            <NavLinkBlock label="Home" href="#" />
+            <NavLinkBlock label="Projects" href="#" />
+            <NavLinkBlock label="News & Events" href="#" />
+            <NavLinkBlock label="Get Involved" href="#" />
+            <NavLinkBlock label="About Us" href="#" isDropDown>
+              <NavLinkBlock label="this is a link" href="#" />
+              <NavLinkBlock label="this is another link" href="#" />
+            </NavLinkBlock>
+            <NavLinkBlock label="Contact" href="#" />
           </div>
         </div>
       )}
