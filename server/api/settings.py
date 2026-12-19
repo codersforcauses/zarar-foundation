@@ -52,7 +52,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "api.healthcheck",
-    "zarar_foundation"
+    "zarar_foundation",
+    "donations"
 ]
 
 MIDDLEWARE = [
@@ -185,5 +186,14 @@ ADMIN_SITE_URL = os.environ.get("ADMIN_SITE_URL", "")
 REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "application": "5/hour",   # per IP address
+        "donation_checkout": "20/hour",  # per IP address
     },
 }
+
+
+# --- Donations / Stripe ---
+APP_ENV = os.environ.get("APP_ENV", "")
+STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+# "stub" never calls Stripe, so a fresh checkout and CI start without Stripe keys.
+DONATIONS_CHECKOUT_MODE = os.environ.get("DONATIONS_CHECKOUT_MODE", "stub")
