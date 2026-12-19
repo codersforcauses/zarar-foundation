@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+
 import MobileDrawer from "./MobileDrawer";
 import NavLink from "./NavLink";
 import NavLinkBlock from "./NavLinkBlock";
@@ -43,12 +45,9 @@ export default function NavBar() {
           </NavLink>
         </div>
       </div>
-      <Link
-        href="#"
-        className="bg-gold rounded-xl px-4 py-2 text-black hover:underline"
-      >
-        Donate
-      </Link>
+      <Button className="bg-gold hover:bg-gold rounded-xl px-4 py-2 text-lg text-black hover:underline">
+        <Link href="#">Donate</Link>
+      </Button>
     </nav>
   );
 }
